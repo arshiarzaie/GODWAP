@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -289,6 +289,8 @@ export function BeginnerCoach({
   const [showSolution, setShowSolution] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [evaluation, setEvaluation] = useState<BeginnerEvaluation | null>(null);
+  const [mobileClassroomTab, setMobileClassroomTab] = useState<'learn' | 'practice'>('learn');
+  const mobileClassroomTabRef = useRef<HTMLDivElement>(null);
 
   const langMeta: LanguageMeta | null = useMemo(
     () => BEGINNER_LANGUAGES.find((l) => l.id === selectedLang) ?? null,
@@ -406,6 +408,7 @@ export function BeginnerCoach({
     setEvaluation(null);
     setShowHint(false);
     setShowSolution(false);
+    setMobileClassroomTab('learn');
   };
 
   const jumpToTierFrontier = (tier: CourseTier, lang: BeginnerLanguage) => {
@@ -649,7 +652,7 @@ export function BeginnerCoach({
   // STEP 1: Language Selection Screen (zero-to-one entry!)
   if (!selectedLang || !langMeta || !langContent) {
     return (
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-10 lg:py-14 flex flex-col gap-10">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-page-margin py-6 sm:py-10 lg:py-14 flex flex-col gap-6 sm:gap-10">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <button
             type="button"
@@ -686,9 +689,9 @@ export function BeginnerCoach({
 
         <section
           aria-label={t.selectLangAria}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5"
         >
-          {BEGINNER_LANGUAGES.map((lang) => {
+          {BEGINNER_LANGUAGES.map((lang, langIdx) => {
             const begDone = beginnerDoneInLang(lang.id);
             const advDone = advancedDoneInLang(lang.id);
             const advUnlocked = isAdvancedTierUnlockedForLang(lang.id, completedMilestones);
@@ -709,39 +712,40 @@ export function BeginnerCoach({
                 : begDone > 0
                 ? t.continueBeg
                 : t.startBeg;
+            const isFullWidthMobileOdd = langIdx === BEGINNER_LANGUAGES.length - 1 && BEGINNER_LANGUAGES.length % 2 === 1;
 
             return (
               <button
                 key={lang.id}
                 type="button"
                 onClick={() => handleSelectLanguage(lang.id)}
-                className={`group text-start rounded-[24px] bg-surface-container-low/90 border ${lang.borderClass} p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-1 cursor-pointer`}
+                className={`${isFullWidthMobileOdd ? 'col-span-2 lg:col-span-1' : ''} group text-start rounded-[18px] sm:rounded-[24px] bg-surface-container-low/90 border ${lang.borderClass} p-3.5 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-5 transition-all duration-200 hover:-translate-y-1 cursor-pointer min-w-0`}
               >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span dir="ltr" className={`font-code text-xs font-semibold px-2.5 py-0.5 rounded-full ${lang.bgClass} ${lang.accentClass}`}>
+                <div className="flex flex-col gap-2.5 sm:gap-3">
+                  <div className="flex items-center justify-between gap-1.5 sm:gap-2 flex-wrap">
+                    <span dir="ltr" className={`font-code text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 rounded-full ${lang.bgClass} ${lang.accentClass}`}>
                       .{lang.extension}
                     </span>
-                    <span className="font-body text-[11px] text-on-surface-variant">
+                    <span className="font-body text-[10px] sm:text-[11px] text-on-surface-variant truncate">
                       {isEn ? LANG_META_EN[lang.id].badge : lang.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h2 className="font-display text-2xl font-bold text-on-surface flex items-center gap-2">
+                    <h2 className="font-display text-[17px] sm:text-2xl font-bold text-on-surface flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <span>{getLangName(lang)}</span>
                       {locale === 'fa' && (
-                        <span dir="ltr" className={`font-code text-sm font-medium ${lang.accentClass}`}>
+                        <span dir="ltr" className={`font-code text-xs sm:text-sm font-medium ${lang.accentClass}`}>
                           {lang.label}
                         </span>
                       )}
                     </h2>
-                    <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-2">
+                    <p className="font-body text-[11.5px] sm:text-sm leading-relaxed text-on-surface-variant mt-1.5 sm:mt-2 line-clamp-2 sm:line-clamp-none">
                       {isEn ? LANG_META_EN[lang.id].description : lang.description}
                     </p>
                   </div>
 
-                  <p className="font-body text-xs text-on-surface-variant/85 pt-1">
+                  <p className="hidden sm:block font-body text-xs text-on-surface-variant/85 pt-1">
                     {isEn ? 'Best for:' : 'مناسب برای:'}{' '}
                     <span className="text-on-surface font-medium">
                       {isEn ? LANG_META_EN[lang.id].bestFor : lang.bestFor}
@@ -749,23 +753,23 @@ export function BeginnerCoach({
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 pt-4 border-t border-outline">
-                  <div className="grid grid-cols-2 gap-2">
+                <div className="flex flex-col gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-outline">
+                  <div className={`grid ${isFullWidthMobileOdd ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'} gap-1.5 sm:gap-2`}>
                     <div
-                      className={`rounded-[10px] border px-2.5 py-1.5 flex items-center justify-between gap-1 text-[11px] ${
+                      className={`rounded-[10px] border px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] ${
                         advUnlocked
                           ? 'bg-primary-container/25 border-primary/40 text-primary'
                           : 'bg-surface border-outline text-on-surface-variant'
                       }`}
                     >
-                      <span className="font-body font-medium">{locale === 'en' ? 'Beginner' : 'مقدماتی'}</span>
-                      <span className="font-code tabular-nums inline-flex items-center gap-1" dir="ltr">
+                      <span className="font-body font-medium truncate">{locale === 'en' ? 'Beginner' : 'مقدماتی'}</span>
+                      <span className="font-code tabular-nums inline-flex items-center gap-1 shrink-0" dir="ltr">
                         {advUnlocked && <CheckCircle2 className="w-3 h-3" aria-hidden="true" />}
                         {begDone}/{ZERO_TO_ONE_LESSONS.length}
                       </span>
                     </div>
                     <div
-                      className={`rounded-[10px] border px-2.5 py-1.5 flex items-center justify-between gap-1 text-[11px] ${
+                      className={`rounded-[10px] border px-2 sm:px-2.5 py-1 sm:py-1.5 flex items-center justify-between gap-1 text-[10px] sm:text-[11px] ${
                         advCompleted
                           ? 'bg-primary-container/25 border-primary/40 text-primary'
                           : advUnlocked
@@ -773,8 +777,8 @@ export function BeginnerCoach({
                           : 'bg-surface border-outline/80 text-on-surface-variant/75'
                       }`}
                     >
-                      <span className="font-body font-medium">{t.advancedLabel}</span>
-                      <span className="font-code tabular-nums inline-flex items-center gap-1" dir="ltr">
+                      <span className="font-body font-medium truncate">{t.advancedLabel}</span>
+                      <span className="font-code tabular-nums inline-flex items-center gap-1 shrink-0" dir="ltr">
                         {!advUnlocked ? (
                           <Lock className="w-3 h-3" aria-hidden="true" />
                         ) : advCompleted ? (
@@ -785,11 +789,11 @@ export function BeginnerCoach({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-body text-on-surface-variant">
+                  <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs">
+                    <span className="font-body text-on-surface-variant truncate">
                       {totalDone > 0 ? t.totalProgress(totalDone, TOTAL_LESSONS_PER_LANG) : t.idleLessonsCount(TOTAL_LESSONS_PER_LANG)}
                     </span>
-                    <span className={`font-code font-semibold tabular-nums ${lang.accentClass}`} dir="ltr">
+                    <span className={`font-code font-semibold tabular-nums shrink-0 ${lang.accentClass}`} dir="ltr">
                       {pct}%
                     </span>
                   </div>
@@ -799,9 +803,9 @@ export function BeginnerCoach({
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className={`inline-flex items-center gap-1.5 font-label text-sm font-semibold ${lang.accentClass} pt-1`}>
-                    <span>{ctaText}</span>
-                    <FwdArrow className={`w-4 h-4 transition-transform ${isRtl ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} aria-hidden="true" />
+                  <span className={`inline-flex items-center gap-1 sm:gap-1.5 font-label text-xs sm:text-sm font-semibold ${lang.accentClass} pt-0.5 sm:pt-1`}>
+                    <span className="truncate">{ctaText}</span>
+                    <FwdArrow className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform ${isRtl ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} aria-hidden="true" />
                   </span>
                 </div>
               </button>
@@ -809,7 +813,7 @@ export function BeginnerCoach({
           })}
         </section>
 
-        <section className="rounded-[20px] bg-surface-container-low/80 border border-outline p-5 grid grid-cols-1 md:grid-cols-4 gap-4 text-start">
+        <section className="rounded-[20px] bg-surface-container-low/80 border border-outline p-4 sm:p-5 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-start">
           {(locale === 'en'
             ? [
                 { step: '1', title: 'Learn by Analogy', desc: 'Every concept is introduced with an everyday mental model.' },
@@ -824,13 +828,13 @@ export function BeginnerCoach({
                 { step: '۴', title: 'کدنویسی واقعی', desc: 'در همان زبان انتخابی کد می‌زنی و خطای فارسی می‌گیری.' },
               ]
           ).map((it) => (
-            <div key={it.step} className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-tertiary-container border border-violet-neon/40 text-violet-neon font-display text-xs font-bold flex items-center justify-center shrink-0">
+            <div key={it.step} className="flex items-start gap-2.5 sm:gap-3">
+              <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-tertiary-container border border-violet-neon/40 text-violet-neon font-display text-xs font-bold flex items-center justify-center shrink-0">
                 {it.step}
               </span>
-              <div className="flex flex-col gap-0.5">
-                <span className="font-display text-sm font-bold text-on-surface">{it.title}</span>
-                <span className="font-body text-xs text-on-surface-variant leading-relaxed">{it.desc}</span>
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="font-display text-xs sm:text-sm font-bold text-on-surface">{it.title}</span>
+                <span className="font-body text-[11px] sm:text-xs text-on-surface-variant leading-relaxed">{it.desc}</span>
               </div>
             </div>
           ))}
@@ -876,11 +880,11 @@ export function BeginnerCoach({
     : '';
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 lg:py-10 flex flex-col gap-6">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-page-margin py-4 sm:py-8 lg:py-10 flex flex-col gap-4 sm:gap-6">
       {/* Header Strip */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-outline pb-6">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 border-b border-outline pb-4 sm:pb-6">
+        <div className="flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={handleSwitchLanguage}
@@ -900,7 +904,7 @@ export function BeginnerCoach({
 
           <h1
             dir={isEn ? 'ltr' : undefined}
-            className="font-display text-[24px] leading-[34px] md:text-[34px] md:leading-[46px] font-bold text-on-surface text-balance"
+            className="font-display text-[20px] leading-[29px] sm:text-[26px] md:text-[34px] md:leading-[46px] font-bold text-on-surface text-balance"
           >
             {viewMode === 'exam' ? (
               t.tierHeadingExam(
@@ -927,7 +931,7 @@ export function BeginnerCoach({
           </h1>
           <p
             dir={viewMode === 'lesson' ? proseDir : undefined}
-            className="font-body text-[15px] leading-[25px] text-on-surface-variant text-start"
+            className="font-body text-[13.5px] sm:text-[15px] leading-[22px] sm:leading-[25px] text-on-surface-variant text-start"
           >
             {viewMode === 'exam' ? getChapterText(activeChapter).subtitle : localizedLesson.subtitle}
           </p>
@@ -966,41 +970,41 @@ export function BeginnerCoach({
 
       {/* Two-Tier Switcher */}
       <section aria-label={t.tierSectionAria} className="flex flex-col gap-3">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => handleSwitchTier('beginner')}
             aria-pressed={!isAdvancedTier}
-            className={`rounded-[16px] border px-4 py-3.5 text-start flex items-center justify-between gap-3 transition-all cursor-pointer ${
+            className={`rounded-[14px] sm:rounded-[16px] border px-2.5 py-2.5 sm:px-4 sm:py-3.5 text-start flex items-center justify-between gap-2 sm:gap-3 transition-all cursor-pointer min-w-0 ${
               !isAdvancedTier
                 ? 'bg-tertiary-container/70 border-violet-neon text-on-surface'
                 : 'bg-surface-container-low/80 border-outline text-on-surface-variant hover:border-violet-neon/40 hover:text-on-surface'
             }`}
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <span
-                className={`w-9 h-9 rounded-[12px] border flex items-center justify-center shrink-0 ${
+                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-[10px] sm:rounded-[12px] border flex items-center justify-center shrink-0 ${
                   allBeginnerCompleted
                     ? 'bg-primary-container/35 border-primary/45 text-primary'
                     : 'bg-surface border-outline text-violet-neon'
                 }`}
               >
                 {allBeginnerCompleted ? (
-                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 ) : (
-                  <BookOpen className="w-4 h-4" aria-hidden="true" />
+                  <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 )}
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-sm font-bold text-on-surface">
+                <span className="font-display text-xs sm:text-sm font-bold text-on-surface truncate">
                   {t.beginnerName}
                 </span>
-                <span className="font-body text-[11px] text-on-surface-variant truncate">
+                <span className="hidden sm:block font-body text-[11px] text-on-surface-variant truncate">
                   {t.begSub(BEGINNER_CHAPTERS.length)}
                 </span>
               </div>
             </div>
-            <span className="font-code text-xs font-semibold tabular-nums shrink-0 text-primary" dir="ltr">
+            <span className="font-code text-[11px] sm:text-xs font-semibold tabular-nums shrink-0 text-primary" dir="ltr">
               {beginnerDone}/{ZERO_TO_ONE_LESSONS.length}
             </span>
           </button>
@@ -1009,7 +1013,7 @@ export function BeginnerCoach({
             type="button"
             onClick={() => handleSwitchTier('advanced')}
             aria-pressed={isAdvancedTier}
-            className={`rounded-[16px] border px-4 py-3.5 text-start flex items-center justify-between gap-3 transition-all cursor-pointer ${
+            className={`rounded-[14px] sm:rounded-[16px] border px-2.5 py-2.5 sm:px-4 sm:py-3.5 text-start flex items-center justify-between gap-2 sm:gap-3 transition-all cursor-pointer min-w-0 ${
               isAdvancedTier
                 ? 'bg-tertiary-container/70 border-violet-neon text-on-surface'
                 : isAdvancedUnlocked
@@ -1017,9 +1021,9 @@ export function BeginnerCoach({
                 : 'bg-surface-container-low/50 border-outline/80 text-on-surface-variant/85 hover:border-secondary/45'
             }`}
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <span
-                className={`w-9 h-9 rounded-[12px] border flex items-center justify-center shrink-0 ${
+                className={`w-7 h-7 sm:w-9 sm:h-9 rounded-[10px] sm:rounded-[12px] border flex items-center justify-center shrink-0 ${
                   allAdvancedCompleted
                     ? 'bg-primary-container/35 border-primary/45 text-primary'
                     : isAdvancedUnlocked
@@ -1028,23 +1032,23 @@ export function BeginnerCoach({
                 }`}
               >
                 {allAdvancedCompleted ? (
-                  <Trophy className="w-4 h-4" aria-hidden="true" />
+                  <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 ) : isAdvancedUnlocked ? (
-                  <Unlock className="w-4 h-4" aria-hidden="true" />
+                  <Unlock className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 ) : (
-                  <Lock className="w-4 h-4" aria-hidden="true" />
+                  <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 )}
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-sm font-bold text-on-surface flex items-center gap-1.5">
-                  <span>{t.advancedName}</span>
+                <span className="font-display text-xs sm:text-sm font-bold text-on-surface flex items-center gap-1 min-w-0">
+                  <span className="truncate">{t.advancedName}</span>
                   {!isAdvancedUnlocked && (
-                    <span className="font-body text-[11px] font-medium text-secondary">
+                    <span className="hidden sm:inline font-body text-[11px] font-medium text-secondary">
                       ({tc.locked})
                     </span>
                   )}
                 </span>
-                <span className="font-body text-[11px] text-on-surface-variant truncate">
+                <span className="hidden sm:block font-body text-[11px] text-on-surface-variant truncate">
                   {isAdvancedUnlocked
                     ? t.advSubUnlocked(ADVANCED_CHAPTERS.length)
                     : t.advSubLocked}
@@ -1052,7 +1056,7 @@ export function BeginnerCoach({
               </div>
             </div>
             <span
-              className={`font-code text-xs font-semibold tabular-nums shrink-0 ${
+              className={`font-code text-[11px] sm:text-xs font-semibold tabular-nums shrink-0 ${
                 isAdvancedUnlocked ? 'text-primary' : 'text-on-surface-variant'
               }`}
               dir="ltr"
@@ -1089,20 +1093,20 @@ export function BeginnerCoach({
         )}
       </section>
 
-      {/* Chapter Selector Strip */}
+      {/* Chapter Selector Strip (horizontal snap on mobile, grid on sm+) */}
       <section aria-label={isEn ? 'Course chapters' : 'فصل‌های مقطع آموزشی'} className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2 text-xs text-on-surface-variant">
           <span className="font-display font-bold text-on-surface">
             {t.chaptersTitle(isAdvancedTier ? t.advancedName : t.beginnerName)}
           </span>
-          <span className="font-body">
+          <span className="font-body hidden sm:inline">
             {t.chaptersHint}
           </span>
         </div>
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 ${
+          className={`flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 no-scrollbar sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 ${
             activeChapters.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
-          } gap-2.5`}
+          } sm:gap-2.5`}
         >
           {activeChapters.map((ch, chIdx) => {
             const chUnlocked = isChapterUnlocked(
@@ -1130,7 +1134,7 @@ export function BeginnerCoach({
                 type="button"
                 onClick={() => handleSelectChapter(chIdx)}
                 aria-current={chActive ? 'true' : undefined}
-                className={`rounded-[14px] border px-3 py-2.5 text-start transition-all cursor-pointer flex flex-col gap-1.5 ${
+                className={`w-[42vw] min-w-[140px] max-w-[175px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none rounded-[14px] border px-3 py-2 sm:py-2.5 text-start transition-all cursor-pointer flex flex-col gap-1 sm:gap-1.5 ${
                   !chUnlocked
                     ? 'bg-surface border-outline/60 text-on-surface-variant/65 hover:border-secondary/45'
                     : chActive
@@ -1228,7 +1232,7 @@ export function BeginnerCoach({
                 type="button"
                 onClick={() => handleGoLesson(gIdx, safeChapterIdx)}
                 aria-current={active ? 'step' : undefined}
-                className={`rounded-[12px] border px-2.5 py-2 text-start transition-all cursor-pointer flex items-center gap-1.5 min-w-0 ${
+                className={`rounded-[12px] border px-2.5 py-2 min-h-[40px] text-start transition-all cursor-pointer flex items-center gap-1.5 min-w-0 ${
                   !unlocked
                     ? 'bg-surface border-outline/60 text-on-surface-variant/65 hover:border-secondary/45'
                     : active
@@ -1259,7 +1263,7 @@ export function BeginnerCoach({
             type="button"
             onClick={() => handleOpenChapterExam()}
             aria-current={viewMode === 'exam' ? 'step' : undefined}
-            className={`rounded-[12px] border px-2.5 py-2 text-start transition-all cursor-pointer flex items-center justify-between gap-1.5 min-w-0 col-span-2 sm:col-span-1 ${
+            className={`rounded-[12px] border px-2.5 py-2 min-h-[40px] text-start transition-all cursor-pointer flex items-center justify-between gap-1.5 min-w-0 col-span-2 sm:col-span-1 ${
               !isActiveExamUnlocked
                 ? 'bg-surface border-outline/60 text-on-surface-variant/70 hover:border-secondary/45'
                 : viewMode === 'exam'
@@ -1406,9 +1410,52 @@ export function BeginnerCoach({
           }}
         />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* RTL Start Column (5 cols): Visual Teaching Card */}
-        <section className="lg:col-span-5 rounded-[24px] bg-surface-container-low/90 border border-outline p-5 sm:p-6 card-glow-violet flex flex-col gap-5">
+        <>
+          {/* Sticky Mobile Classroom Switcher: Learn & Quiz vs Code Practice */}
+          <div
+            role="tablist"
+            aria-label={isEn ? 'Classroom panels' : 'بخش‌های کلاس درس'}
+            className="lg:hidden sticky top-[58px] z-20 rounded-[14px] bg-surface-container/95 backdrop-blur-md border border-outline p-1 grid grid-cols-2 gap-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileClassroomTab === 'learn'}
+              onClick={() => setMobileClassroomTab('learn')}
+              className={`min-h-[42px] px-2.5 py-1.5 rounded-[10px] text-xs font-display font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                mobileClassroomTab === 'learn'
+                  ? 'bg-tertiary-container border border-violet-neon/55 text-on-surface'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{isEn ? '1. Learn & Quiz' : '۱. آموزش و آزمونک'}</span>
+              <span dir="ltr" className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-surface/80 text-primary shrink-0">
+                {quizCorrectCount}/{quizList.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileClassroomTab === 'practice'}
+              onClick={() => setMobileClassroomTab('practice')}
+              className={`min-h-[42px] px-2.5 py-1.5 rounded-[10px] text-xs font-display font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                mobileClassroomTab === 'practice'
+                  ? 'bg-primary-container border border-primary/55 text-on-primary-container'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              <Code2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{isEn ? '2. Code Practice' : '۲. تمرین کدنویسی'}</span>
+              <span dir="ltr" className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-surface/80 text-secondary shrink-0">
+                {evaluation ? `${passedCount}/${totalTests}` : `+${lesson.xp}`}
+              </span>
+            </button>
+          </div>
+
+          <div ref={mobileClassroomTabRef} className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start scroll-mt-[114px]">
+          {/* RTL Start Column (5 cols): Visual Teaching Card */}
+          <section className={`${mobileClassroomTab === 'learn' ? 'flex' : 'hidden lg:flex'} lg:col-span-5 min-w-0 rounded-[20px] sm:rounded-[24px] bg-surface-container-low/90 border border-outline p-3.5 sm:p-6 card-glow-violet flex-col gap-4 sm:gap-5`}>
           {/* Step badge */}
           <div className="flex items-center justify-between gap-2">
             <span className="font-body text-xs font-semibold text-violet-neon">
@@ -1601,7 +1648,7 @@ export function BeginnerCoach({
                           type="button"
                           dir={proseDir}
                           onClick={() => setQuizAnswers((prev) => ({ ...prev, [qKey]: idx }))}
-                          className={`w-full text-start px-3 py-2 rounded-[10px] border text-xs font-body transition-colors cursor-pointer ${style}`}
+                          className={`w-full text-start px-3 py-2.5 min-h-[42px] rounded-[10px] border text-xs font-body transition-colors cursor-pointer ${style}`}
                         >
                           {opt}
                         </button>
@@ -1631,10 +1678,26 @@ export function BeginnerCoach({
               );
             })}
           </div>
+
+          {/* Mobile Primary CTA to Jump from Lesson to Coding Studio */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileClassroomTab('practice');
+              window.requestAnimationFrame(() => {
+                mobileClassroomTabRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }}
+            className="lg:hidden w-full justify-center inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[12px] bg-primary text-on-primary font-display text-xs font-bold hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+          >
+            <Code2 className="w-4 h-4" aria-hidden="true" />
+            <span>{isEn ? 'Ready — Go to Coding Practice' : 'آماده‌ام — رفتن به تمرین کدنویسی'}</span>
+            <FwdArrow className="w-4 h-4" aria-hidden="true" />
+          </button>
         </section>
 
         {/* RTL End Column (7 cols): Hands-on Practice Studio */}
-        <section className="lg:col-span-7 rounded-[24px] bg-surface-container-low/90 border border-outline p-5 sm:p-6 backdrop-blur-md flex flex-col gap-5 lg:sticky lg:top-20">
+        <section className={`${mobileClassroomTab === 'practice' ? 'flex' : 'hidden lg:flex'} lg:col-span-7 min-w-0 rounded-[20px] sm:rounded-[24px] bg-surface-container-low/90 border border-outline p-3.5 sm:p-6 backdrop-blur-md flex-col gap-4 sm:gap-5 lg:sticky lg:top-20`}>
           <div className="flex flex-col gap-3 pb-4 border-b border-outline">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-body text-xs font-semibold text-primary">
@@ -1679,7 +1742,7 @@ export function BeginnerCoach({
                 <button
                   type="button"
                   onClick={handleInsertStarter}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-surface border border-outline text-xs text-on-surface-variant hover:text-on-surface cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-[8px] bg-surface border border-outline text-xs text-on-surface-variant hover:text-on-surface cursor-pointer"
                 >
                   <Wand2 className="w-3.5 h-3.5 text-violet-neon" aria-hidden="true" />
                   <span>{isEn ? 'Starter Code' : 'الگوی اولیه'}</span>
@@ -1687,7 +1750,7 @@ export function BeginnerCoach({
                 <button
                   type="button"
                   onClick={() => setShowHint((v) => !v)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-secondary-container/30 border border-secondary/35 text-xs font-semibold text-secondary cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-[8px] bg-secondary-container/30 border border-secondary/35 text-xs font-semibold text-secondary cursor-pointer"
                 >
                   <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{showHint ? t.closeHint : t.showHint}</span>
@@ -1695,7 +1758,7 @@ export function BeginnerCoach({
                 <button
                   type="button"
                   onClick={() => setShowSolution((v) => !v)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] bg-primary-container/30 border border-primary/35 text-xs font-semibold text-primary cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-[8px] bg-primary-container/30 border border-primary/35 text-xs font-semibold text-primary cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{showSolution ? t.closeSolution : t.showSolution}</span>
@@ -1748,7 +1811,7 @@ export function BeginnerCoach({
               <button
                 type="button"
                 onClick={handleResetCode}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-surface-container border border-outline text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[12px] bg-surface-container border border-outline text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.resetCode}</span>
@@ -1757,7 +1820,7 @@ export function BeginnerCoach({
               <button
                 type="button"
                 onClick={handleRun}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[12px] bg-primary text-on-primary font-label text-xs font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-[12px] bg-primary text-on-primary font-label text-xs font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
                 <span>{locale === 'en' ? 'Run & Check' : 'اجرا و بررسی کد'}</span>
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
@@ -1908,7 +1971,7 @@ export function BeginnerCoach({
           </div>
 
           {/* Prev / Next Chapter-Aware Controls */}
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <button
               type="button"
               disabled={safeChapterIdx === 0 && activeChapterLessonIndex === 0}
@@ -1924,9 +1987,9 @@ export function BeginnerCoach({
                   }
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-surface border border-outline text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[40px] rounded-[12px] bg-surface border border-outline text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer disabled:opacity-40 shrink-0"
             >
-              <PrevChevron className="w-4 h-4" aria-hidden="true" />
+              <PrevChevron className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t.prevLesson}</span>
             </button>
 
@@ -1936,29 +1999,29 @@ export function BeginnerCoach({
                 onClick={() =>
                   handleGoLesson(safeLessonIdx + 1, safeChapterIdx, canPassCurrentLesson)
                 }
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[40px] max-w-full min-w-0 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
                   canPassCurrentLesson
                     ? 'bg-primary text-on-primary hover:brightness-110'
                     : 'bg-surface-container border border-outline text-on-surface-variant hover:border-secondary/45'
                 }`}
               >
                 {!canPassCurrentLesson && (
-                  <Lock className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
+                  <Lock className="w-3.5 h-3.5 text-secondary shrink-0" aria-hidden="true" />
                 )}
-                <span>
+                <span className="truncate">
                   {t.nextLessonWithTitle(
                     activeLessons[safeLessonIdx + 1]
                       ? getLessonShortTitle(activeLessons[safeLessonIdx + 1])
                       : '',
                   )}
                 </span>
-                <NextChevron className="w-4 h-4" aria-hidden="true" />
+                <NextChevron className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => handleOpenChapterExam(canPassCurrentLesson && isActiveExamUnlocked)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[40px] max-w-full min-w-0 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
                   isActiveExamPassed
                     ? 'bg-primary text-on-primary hover:brightness-110'
                     : isActiveExamUnlocked || canPassCurrentLesson
@@ -1967,21 +2030,22 @@ export function BeginnerCoach({
                 }`}
               >
                 {isActiveExamPassed || isActiveExamUnlocked || canPassCurrentLesson ? (
-                  <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ClipboardCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Lock className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
+                  <Lock className="w-3.5 h-3.5 text-secondary shrink-0" aria-hidden="true" />
                 )}
-                <span>
+                <span className="truncate">
                   {isActiveExamPassed
                     ? t.reviewExam
                     : t.takeExam}
                 </span>
-                <NextChevron className="w-4 h-4" aria-hidden="true" />
+                <NextChevron className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             )}
           </div>
         </section>
       </div>
+      </>
       )}
     </main>
   );

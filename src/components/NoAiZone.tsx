@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -7,6 +7,8 @@ import {
   BookOpen,
   Bug,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Code2,
   Database,
   Eye,
@@ -188,6 +190,9 @@ export function NoAiZone({
   const [showCustomSandbox, setShowCustomSandbox] = useState(false);
   const [customInput, setCustomInput] = useState('');
   const [customResult, setCustomResult] = useState<CustomRunResult | null>(null);
+  const [mobileListOpen, setMobileListOpen] = useState(false);
+  const [mobilePane, setMobilePane] = useState<'brief' | 'code'>('brief');
+  const mobilePaneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!initialChallengeId) return;
@@ -347,6 +352,7 @@ export function NoAiZone({
     setShowSolution(false);
     setShowPattern(false);
     setInterviewElapsed(0);
+    setMobilePane('brief');
   };
 
   const handleSelectMode = (mode: NoAiMode) => {
@@ -355,6 +361,7 @@ export function NoAiZone({
     setStatusFilter('all');
     setDifficultyFilter('all');
     setSearchQuery('');
+    setMobileListOpen(false);
     const first = NO_AI_CHALLENGES.find((c) => c.mode === mode);
     resetChallengeUi(first);
   };
@@ -363,6 +370,7 @@ export function NoAiZone({
     const idx = modeChallenges.findIndex((c) => c.id === id);
     if (idx >= 0) {
       setActiveIndex(idx);
+      setMobileListOpen(false);
       resetChallengeUi(modeChallenges[idx]);
     }
   };
@@ -479,7 +487,7 @@ export function NoAiZone({
 
   return (
     <div className="flex-1 flex flex-col w-full">
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 lg:py-10 flex flex-col gap-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-5 sm:py-8 lg:py-10 flex flex-col gap-5 sm:gap-6">
         {/* Compact Page Header Strip */}
         <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-outline pb-6">
           <div className="flex flex-col gap-2">
@@ -565,7 +573,7 @@ export function NoAiZone({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6">
               {NO_AI_MODES.map((modeMeta) => {
                 const items = NO_AI_CHALLENGES.filter((c) => c.mode === modeMeta.id);
                 const solvedCount = items.filter((c) => solvedIds.includes(c.id)).length;
@@ -577,53 +585,53 @@ export function NoAiZone({
                     key={modeMeta.id}
                     type="button"
                     onClick={() => handleSelectMode(modeMeta.id)}
-                    className={`group text-start rounded-[24px] bg-surface-container-low/90 border ${modeMeta.accentBorder} backdrop-blur-md p-6 md:p-7 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-1 cursor-pointer`}
+                    className={`group text-start rounded-[18px] sm:rounded-[24px] bg-surface-container-low/90 border ${modeMeta.accentBorder} backdrop-blur-md p-3.5 sm:p-6 md:p-7 flex flex-col justify-between gap-3.5 sm:gap-5 transition-all duration-200 hover:-translate-y-1 cursor-pointer min-w-0`}
                   >
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-col gap-2.5 sm:gap-4">
+                      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
                         <div
-                          className={`w-12 h-12 rounded-[14px] ${modeMeta.accentBg} border border-outline flex items-center justify-center ${modeMeta.accentText}`}
+                          className={`w-9 h-9 sm:w-12 sm:h-12 rounded-[10px] sm:rounded-[14px] ${modeMeta.accentBg} border border-outline flex items-center justify-center shrink-0 ${modeMeta.accentText}`}
                         >
-                          <Icon className="w-6 h-6" aria-hidden="true" />
+                          <Icon className="w-4 h-4 sm:w-6 sm:h-6" aria-hidden="true" />
                         </div>
                         <span
                           dir="ltr"
-                          className={`font-code text-xs font-medium ${modeMeta.accentText} tabular-nums`}
+                          className={`font-code text-[10px] sm:text-xs font-medium ${modeMeta.accentText} tabular-nums truncate`}
                         >
                           {modeMeta.shortTag}
                         </span>
                       </div>
 
-                      <div className="flex flex-col gap-2">
-                        <h3 className="font-display text-[22px] leading-[32px] font-bold text-on-surface">
+                      <div className="flex flex-col gap-1 sm:gap-2">
+                        <h3 className="font-display text-[15px] leading-[22px] sm:text-[22px] sm:leading-[32px] font-bold text-on-surface">
                           {getModeMetaText(modeMeta).title}
                         </h3>
-                        <p className="font-body text-[14px] leading-[24px] text-on-surface-variant">
+                        <p className="font-body text-[11px] leading-[17px] sm:text-[14px] sm:leading-[24px] text-on-surface-variant line-clamp-3 sm:line-clamp-none">
                           {getModeMetaText(modeMeta).subtitle}
                         </p>
                       </div>
 
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-[10px] bg-surface/85 border border-outline font-body text-[11px] font-medium text-on-surface-variant self-start">
+                      <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-[10px] bg-surface/85 border border-outline font-body text-[11px] font-medium text-on-surface-variant self-start">
                         {getModeMetaText(modeMeta).targetAudience}
                       </span>
                     </div>
 
-                    <div className="pt-4 border-t border-outline flex items-center justify-between gap-2 w-full">
+                    <div className="pt-2.5 sm:pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 w-full">
                       <div
-                        className="flex items-center gap-3 text-xs font-code text-on-surface-variant tabular-nums"
+                        className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs font-code text-on-surface-variant tabular-nums"
                         dir="ltr"
                       >
                         <span>
-                          {solvedCount}/{items.length} Solved
+                          {solvedCount}/{items.length}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="text-secondary">+{totalXp} XP</span>
                       </div>
                       <span
-                        className={`inline-flex items-center gap-1.5 font-label text-sm font-semibold ${modeMeta.accentText} ${isRtl ? 'group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'} transition-transform`}
+                        className={`inline-flex items-center gap-1 sm:gap-1.5 font-label text-xs sm:text-sm font-semibold ${modeMeta.accentText} ${isRtl ? 'group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'} transition-transform shrink-0`}
                       >
                         <span>{locale === 'en' ? 'Enter' : 'ورود'}</span>
-                        <FwdArrow className="w-4 h-4" aria-hidden="true" />
+                        <FwdArrow className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                       </span>
                     </div>
                   </button>
@@ -632,7 +640,7 @@ export function NoAiZone({
             </div>
 
             {/* Pure Dojo Principle Notice Card */}
-            <div className="rounded-[24px] bg-surface-container-low/85 border border-outline p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-[24px] bg-surface-container-low/85 border border-outline p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-[12px] bg-primary-container border border-primary/40 flex items-center justify-center shrink-0 text-primary">
                   <ShieldAlert className="w-5 h-5" aria-hidden="true" />
@@ -672,9 +680,9 @@ export function NoAiZone({
           /* STEP 2: Mode-Filtered Coding Arena */
           <>
             {/* Mode Switcher Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
               <div
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[14px] bg-surface-container-low/90 border border-outline"
+                className="flex overflow-x-auto flex-nowrap sm:inline-flex sm:flex-wrap max-w-full no-scrollbar items-center gap-1 p-1 rounded-[14px] bg-surface-container-low/90 border border-outline"
                 role="group"
                 aria-label={t.switchModeAria}
               >
@@ -685,7 +693,7 @@ export function NoAiZone({
                       key={modeMeta.id}
                       type="button"
                       onClick={() => handleSelectMode(modeMeta.id)}
-                      className={`px-3.5 py-1.5 rounded-[10px] font-body text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-3 sm:px-3.5 py-1.5 min-h-[38px] rounded-[10px] font-body text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         isSelected
                           ? getModeTabActiveClass(modeMeta.id)
                           : 'text-on-surface-variant hover:text-on-surface'
@@ -714,21 +722,47 @@ export function NoAiZone({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Right Column (RTL Start, 4 cols): Filter + Question List */}
-              <aside className="lg:col-span-4 flex flex-col gap-4">
-                <div className="rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md p-4 flex flex-col gap-3">
-                  <div className="flex items-center justify-between px-1">
-                    <h2 className="font-display text-[17px] leading-[26px] font-semibold text-on-surface">
-                      {selectedMode
-                        ? getSidebarListTitle(selectedMode, locale === 'en')
-                        : (locale === 'en' ? 'Challenges' : 'فهرست تمرین‌ها')}
-                    </h2>
-                    <span className="font-code text-xs font-medium text-primary tabular-nums" dir="ltr">
-                      {filteredChallenges.length} / {modeChallenges.length}
-                    </span>
+              <aside className="lg:col-span-4 min-w-0 flex flex-col gap-4">
+                <div className="rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md p-3.5 sm:p-4 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2 px-1">
+                    <div className="flex flex-col min-w-0">
+                      <h2 className="font-display text-[16px] sm:text-[17px] leading-[24px] sm:leading-[26px] font-semibold text-on-surface truncate">
+                        {selectedMode
+                          ? getSidebarListTitle(selectedMode, locale === 'en')
+                          : (locale === 'en' ? 'Challenges' : 'فهرست تمرین‌ها')}
+                      </h2>
+                      {active && !mobileListOpen && (
+                        <span className="lg:hidden font-body text-[11px] text-primary truncate">
+                          {activeTitle}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-code text-xs font-medium text-primary tabular-nums" dir="ltr">
+                        {filteredChallenges.length} / {modeChallenges.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setMobileListOpen((v) => !v)}
+                        aria-expanded={mobileListOpen}
+                        className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] bg-surface border border-outline text-[11px] font-semibold text-on-surface-variant hover:text-on-surface cursor-pointer"
+                      >
+                        <span>
+                          {mobileListOpen
+                            ? (locale === 'en' ? 'Hide' : 'بستن')
+                            : (locale === 'en' ? 'Browse' : 'انتخاب تمرین')}
+                        </span>
+                        {mobileListOpen ? (
+                          <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Search, Status & Difficulty Filters */}
-                  <div className="flex flex-col gap-2">
+                  <div className={`${mobileListOpen ? 'flex' : 'hidden lg:flex'} flex-col gap-2`}>
                     <div className="relative">
                       <Search className="w-3.5 h-3.5 text-on-surface-variant absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
@@ -787,7 +821,7 @@ export function NoAiZone({
                   </div>
 
                   <div
-                    className="flex flex-col gap-2 max-h-[540px] overflow-y-auto pe-1"
+                    className={`${mobileListOpen ? 'flex' : 'hidden lg:flex'} flex-col gap-2 max-h-[280px] lg:max-h-[540px] overflow-y-auto pe-1`}
                     role="tablist"
                     aria-label={t.listAria}
                   >
@@ -886,21 +920,21 @@ export function NoAiZone({
               {active && (
                 <section
                   aria-label={t.ideAria}
-                  className="lg:col-span-8 rounded-[24px] bg-surface-container-low/90 border border-outline backdrop-blur-md overflow-hidden card-glow-emerald flex flex-col"
+                  className="lg:col-span-8 min-w-0 rounded-[24px] bg-surface-container-low/90 border border-outline backdrop-blur-md overflow-hidden card-glow-emerald flex flex-col"
                 >
                   {/* macOS Window Bar with Explicit Language Switcher */}
                   <div
-                    className="min-h-12 px-4 py-2 bg-surface-container border-b border-outline flex flex-wrap items-center justify-between gap-3"
+                    className="min-h-12 px-3 sm:px-4 py-2 bg-surface-container border-b border-outline flex flex-wrap items-center justify-between gap-2.5 sm:gap-3"
                     dir="ltr"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <div className="flex items-center gap-2 shrink-0" aria-hidden="true">
                         <span className="w-3 h-3 rounded-full bg-error/85" />
                         <span className="w-3 h-3 rounded-full bg-secondary/85" />
                         <span className="w-3 h-3 rounded-full bg-primary/85" />
                       </div>
 
-                      <div className="px-3 py-1 rounded-md bg-surface/80 border border-outline flex items-center gap-2 min-w-0">
+                      <div className="px-2.5 sm:px-3 py-1 rounded-md bg-surface/80 border border-outline flex items-center gap-2 min-w-0">
                         <Terminal className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
                         <span className="font-code text-xs text-on-surface-variant truncate">
                           {active.filename}.{activeLangMeta.ext}
@@ -912,7 +946,7 @@ export function NoAiZone({
                     <div
                       role="group"
                       aria-label={t.langSelectAria}
-                      className="inline-flex items-center gap-1 p-0.5 rounded-[10px] bg-surface border border-outline"
+                      className="flex overflow-x-auto flex-nowrap sm:inline-flex max-w-full no-scrollbar items-center gap-1 p-0.5 rounded-[10px] bg-surface border border-outline"
                     >
                       {LANGUAGE_TABS.map((lang) => {
                         const activeTab = selectedLang === lang.id;
@@ -922,7 +956,7 @@ export function NoAiZone({
                             type="button"
                             onClick={() => handleSwitchLanguage(lang.id)}
                             aria-pressed={activeTab}
-                            className={`px-2.5 py-1 rounded-[8px] font-code text-[11px] font-medium transition-colors cursor-pointer ${
+                            className={`px-2.5 py-1 min-h-[34px] rounded-[8px] font-code text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                               activeTab
                                 ? 'bg-primary-container text-on-primary-container border border-primary/40'
                                 : 'text-on-surface-variant hover:text-on-surface'
@@ -935,8 +969,58 @@ export function NoAiZone({
                     </div>
                   </div>
 
+                  {/* Mobile Sticky Pane Switcher: Problem Brief vs Code & Tests */}
+                  <div
+                    role="tablist"
+                    aria-label={isEn ? 'Workspace view' : 'بخش‌های فضای کدنویسی'}
+                    className="lg:hidden sticky top-[58px] z-20 bg-surface-container/95 backdrop-blur-md border-b border-outline px-3 py-2 grid grid-cols-2 gap-1.5"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mobilePane === 'brief'}
+                      onClick={() => setMobilePane('brief')}
+                      className={`min-h-[40px] px-3 py-1.5 rounded-[10px] border text-xs font-display font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                        mobilePane === 'brief'
+                          ? 'bg-primary-container/70 border-primary/50 text-on-primary-container'
+                          : 'bg-surface border-outline text-on-surface-variant'
+                      }`}
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{isEn ? '1. Brief & Hints' : '۱. صورت مسئله و راهنما'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mobilePane === 'code'}
+                      onClick={() => setMobilePane('code')}
+                      className={`min-h-[40px] px-3 py-1.5 rounded-[10px] border text-xs font-display font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                        mobilePane === 'code'
+                          ? 'bg-primary-container/70 border-primary/50 text-on-primary-container'
+                          : 'bg-surface border-outline text-on-surface-variant'
+                      }`}
+                    >
+                      <Code2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{isEn ? '2. Code & Tests' : '۲. ویرایشگر و تست‌ها'}</span>
+                      {evaluation && (
+                        <span
+                          dir="ltr"
+                          className={`font-code text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${
+                            evaluation.allPassed
+                              ? 'bg-primary/20 text-primary'
+                              : 'bg-error/15 text-error'
+                          }`}
+                        >
+                          {passedCount}/{totalTests}
+                        </span>
+                      )}
+                    </button>
+                  </div>
+
+                  <div ref={mobilePaneRef} className="scroll-mt-[114px]" aria-hidden="true" />
+
                   {/* Problem Brief + Progressive Non-Spoiler Dojo Tools */}
-                  <div className="p-5 border-b border-outline bg-surface-container-low/60 flex flex-col gap-3.5">
+                  <div className={`${mobilePane === 'brief' ? 'flex' : 'hidden lg:flex'} p-3.5 sm:p-5 border-b border-outline bg-surface-container-low/60 flex-col gap-3.5`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-display text-[22px] leading-[32px] font-bold text-on-surface">
                         {activeTitle}
@@ -1214,7 +1298,7 @@ export function NoAiZone({
                           </span>
                         </div>
 
-                        <div className="inline-flex items-center gap-1 p-0.5 rounded-[10px] bg-surface border border-outline self-start" dir="ltr">
+                        <div className="inline-flex flex-wrap max-w-full items-center gap-1 p-0.5 rounded-[10px] bg-surface border border-outline self-start" dir="ltr">
                           <button
                             type="button"
                             onClick={() => setSolutionTab('python')}
@@ -1249,10 +1333,43 @@ export function NoAiZone({
                         </pre>
                       </div>
                     )}
+                    {/* Mobile Jump-to-Editor Primary CTA */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobilePane('code');
+                        window.requestAnimationFrame(() => {
+                          mobilePaneRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        });
+                      }}
+                      className="lg:hidden w-full justify-center inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[12px] bg-primary text-on-primary font-display text-xs font-bold hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer mt-1"
+                    >
+                      <Code2 className="w-4 h-4" aria-hidden="true" />
+                      <span>{isEn ? 'Open Code Editor & Tests' : 'رفتن به ویرایشگر کد و تست‌ها'}</span>
+                      <FwdArrow className="w-4 h-4" aria-hidden="true" />
+                    </button>
                   </div>
 
                   {/* IDE Syntax-Highlighted Editor (Starts empty for Pure Dojo discipline) */}
-                  <div className="p-5 flex flex-col gap-4 bg-surface/60">
+                  <div className={`${mobilePane === 'code' ? 'flex' : 'hidden lg:flex'} p-3.5 sm:p-5 flex-col gap-3.5 sm:gap-4 bg-surface/60`}>
+                    {/* Compact Mobile Signature Reminder so user can code without flipping back */}
+                    <div className="lg:hidden rounded-[12px] bg-surface border border-outline px-3 py-2 flex items-center justify-between gap-2">
+                      <div className="min-w-0 flex flex-col gap-0.5">
+                        <span className="font-display text-xs font-bold text-on-surface truncate">
+                          {activeTitle}
+                        </span>
+                        <code dir="ltr" className="font-code text-[11px] text-primary font-semibold truncate">
+                          {activeSignature}
+                        </code>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setMobilePane('brief')}
+                        className="px-2.5 py-1.5 min-h-[34px] rounded-[8px] bg-surface-container border border-outline text-[11px] font-medium text-on-surface-variant shrink-0 cursor-pointer"
+                      >
+                        {isEn ? 'Brief' : 'صورت مسئله'}
+                      </button>
+                    </div>
                     <CodeEditor
                       value={code}
                       onChange={handleCodeChange}
@@ -1273,7 +1390,7 @@ export function NoAiZone({
                         <button
                           type="button"
                           onClick={handleReset}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-surface-container border border-outline hover:border-outline-variant text-on-surface-variant hover:text-on-surface font-body text-xs font-semibold transition-colors duration-150 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[12px] bg-surface-container border border-outline hover:border-outline-variant text-on-surface-variant hover:text-on-surface font-body text-xs font-semibold transition-colors duration-150 cursor-pointer"
                         >
                           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>
@@ -1288,7 +1405,7 @@ export function NoAiZone({
                             setShowCustomSandbox((v) => !v);
                             if (!customInput) setCustomInput(active.sampleInputJson);
                           }}
-                          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-[12px] border text-xs font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-[12px] border text-xs font-semibold transition-colors cursor-pointer ${
                             showCustomSandbox
                               ? 'bg-tertiary-container/50 border-violet-neon text-violet-neon'
                               : 'bg-surface-container border-outline text-on-surface-variant hover:text-on-surface'
@@ -1302,7 +1419,7 @@ export function NoAiZone({
                       <button
                         type="button"
                         onClick={handleRun}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[12px] bg-primary text-on-primary hover:brightness-110 font-code text-xs font-medium transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                        className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-[12px] bg-primary text-on-primary hover:brightness-110 font-code text-xs font-medium transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
                       >
                         <span dir="ltr">Run &amp; Test ({activeLangMeta.label})</span>
                         <Play className="w-4 h-4 fill-current" aria-hidden="true" />
@@ -1384,7 +1501,7 @@ export function NoAiZone({
                   </div>
 
                   {/* Test Cases & Live Output Footer */}
-                  <div className="p-5 bg-surface-container/70 border-t border-outline flex flex-col gap-3">
+                  <div className={`${mobilePane === 'code' ? 'flex' : 'hidden lg:flex'} p-3.5 sm:p-5 bg-surface-container/70 border-t border-outline flex-col gap-3`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-body text-sm font-semibold text-on-surface">
                         {locale === 'en' ? 'Automated Tests' : 'تست‌های خودکار'}
@@ -1543,19 +1660,19 @@ export function NoAiZone({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-surface/80 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-surface/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowBasicsGuide(false);
           }}
         >
-          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-surface-container border border-outline shadow-2xl p-6 md:p-8 flex flex-col gap-6">
-            <div className="flex items-center justify-between pb-4 border-b border-outline">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-[14px] bg-primary-container border border-primary/40 flex items-center justify-center text-primary">
+          <div className="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-[22px] sm:rounded-[28px] bg-surface-container border border-outline shadow-2xl p-4 sm:p-6 md:p-8 flex flex-col gap-5 sm:gap-6">
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-outline">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-[14px] bg-primary-container border border-primary/40 flex items-center justify-center text-primary shrink-0">
                   <BookOpen className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <div>
-                  <h2 className="font-display text-xl font-bold text-on-surface">
+                <div className="min-w-0">
+                  <h2 className="font-display text-lg sm:text-xl font-bold text-on-surface">
                     {locale === 'en'
                       ? 'Pure Code Club Problem-Solving Rules'
                       : 'اصول حل مسئله در باشگاه کد خالص'}
@@ -1571,7 +1688,7 @@ export function NoAiZone({
                 type="button"
                 onClick={() => setShowBasicsGuide(false)}
                 aria-label={locale === 'en' ? 'Close guide' : 'بستن راهنما'}
-                className="w-9 h-9 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                className="w-10 h-10 shrink-0 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

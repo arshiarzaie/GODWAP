@@ -102,7 +102,7 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
     const rem = modNum % 2;
     return (
       <div className="rounded-[16px] bg-surface border border-outline p-4 flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-body text-xs font-semibold text-on-surface">
             {isEn ? 'Modulo Lab (%) — Even or Odd:' : 'آزمایشگاه باقی‌مانده (%) — زوج یا فرد:'}
           </span>
@@ -143,7 +143,7 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
     const passed = scoreVal >= 50;
     return (
       <div className="rounded-[16px] bg-surface border border-outline p-4 flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-body text-xs font-semibold text-on-surface">
             {isEn ? 'Condition Simulator if (score >= 50):' : 'شبیه‌ساز شرط if (score >= 50):'}
           </span>
@@ -188,7 +188,7 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
             ? 'Array Slot Map (zero-indexed — click any cell):'
             : 'نقشه قفسه‌های آرایه (شمارش از صفر — روی هر خانه کلیک کن):'}
         </span>
-        <div className="grid grid-cols-4 gap-2" dir="ltr">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" dir="ltr">
           {ARRAY_ITEMS.map((item, idx) => (
             <button
               key={item}
@@ -226,7 +226,7 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
 
     return (
       <div className="rounded-[16px] bg-surface border border-outline p-4 flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-body text-xs font-semibold text-on-surface">
             {isEn
               ? 'Step-by-Step Loop Trace (sum positives):'
@@ -502,7 +502,7 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
 
   return (
     <div className="rounded-[16px] bg-surface border border-outline p-4 flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-body text-xs font-semibold text-on-surface">
           {isEn
             ? 'Function Machine: Input → Process → Output (return)'
@@ -527,15 +527,15 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
       </div>
 
       <div className="grid grid-cols-3 items-center gap-2 text-center" dir="ltr">
-        <div className="rounded-[12px] bg-secondary-container/25 border border-secondary/40 p-2.5">
+        <div className="rounded-[12px] bg-secondary-container/25 border border-secondary/40 p-2 sm:p-2.5 min-w-0">
           <div className="font-body text-[10px] text-secondary mb-0.5">
             {isEn ? 'Input' : 'ورودی'}
           </div>
-          <code className="font-code text-sm font-bold text-on-surface">x = {fnInput}</code>
+          <code className="font-code text-xs sm:text-sm font-bold text-on-surface">x = {fnInput}</code>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-1">
-          <div className="rounded-[12px] bg-tertiary-container/35 border border-violet-neon/45 px-2 py-2 w-full">
+        <div className="flex flex-col items-center justify-center gap-1 min-w-0">
+          <div className="rounded-[12px] bg-tertiary-container/35 border border-violet-neon/45 px-2 py-2 w-full min-w-0">
             <div className="font-body text-[10px] text-violet-neon mb-0.5">
               {isEn ? 'Process' : 'پردازش'}
             </div>
@@ -543,9 +543,9 @@ export function BeginnerVisualAid({ type, language }: BeginnerVisualAidProps) {
           </div>
         </div>
 
-        <div className="rounded-[12px] bg-primary-container/30 border border-primary/45 p-2.5">
+        <div className="rounded-[12px] bg-primary-container/30 border border-primary/45 p-2 sm:p-2.5 min-w-0">
           <div className="font-body text-[10px] text-primary mb-0.5">return</div>
-          <code className="font-code text-sm font-bold text-primary">{fnInput * 2}</code>
+          <code className="font-code text-xs sm:text-sm font-bold text-primary">{fnInput * 2}</code>
         </div>
       </div>
 

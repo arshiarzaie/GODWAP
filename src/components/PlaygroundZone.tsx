@@ -520,11 +520,11 @@ export function PlaygroundZone({
   const hasNextLevel = levelIdx < PLAYGROUND_LEVELS.length - 1;
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 lg:py-10 flex flex-col gap-6">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-page-margin py-4 sm:py-8 lg:py-10 flex flex-col gap-4 sm:gap-6">
       {/* Header Strip */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-outline pb-6">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 border-b border-outline pb-4 sm:pb-6">
+        <div className="flex flex-col gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onBack}
@@ -542,23 +542,23 @@ export function PlaygroundZone({
             </span>
           </div>
 
-          <h1 className="font-display text-[24px] leading-[34px] md:text-[36px] md:leading-[48px] font-bold text-on-surface text-balance">
+          <h1 className="font-display text-[20px] leading-[29px] sm:text-[26px] md:text-[36px] md:leading-[48px] font-bold text-on-surface text-balance">
             {locale === 'en' ? 'Playground — Visual Rocket Logic Lab' : 'زمین بازی — مسیر موشک و کدنویسی بصری'}
           </h1>
-          <p className="font-body text-[15px] leading-[25px] text-on-surface-variant">
+          <p className="font-body text-[13.5px] sm:text-[15px] leading-[22px] sm:leading-[25px] text-on-surface-variant">
             {t.subtitle(MAX_REPEAT)}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-          <div className="px-3.5 py-2 rounded-[16px] bg-surface-container-low/90 border border-outline flex items-center gap-2">
+          <div className="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-[14px] sm:rounded-[16px] bg-surface-container-low/90 border border-outline flex items-center gap-2">
             <Star className="w-4 h-4 text-secondary fill-secondary shrink-0" aria-hidden="true" />
             <span className="font-body text-xs text-on-surface-variant">{t.starsLabel}</span>
             <span className="font-code text-xs font-medium text-on-surface tabular-nums inline-block" dir="ltr">
               {`${totalEarnedStars}/${maxTotalStars}`}
             </span>
           </div>
-          <div className="px-3.5 py-2 rounded-[16px] bg-surface-container-low/90 border border-outline flex items-center gap-2">
+          <div className="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-[14px] sm:rounded-[16px] bg-surface-container-low/90 border border-outline flex items-center gap-2">
             <Award className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
             <span className="font-body text-xs text-on-surface-variant">{locale === 'en' ? 'Completed:' : 'مراحل تکمیل‌شده:'}</span>
             <span className="font-code text-xs font-medium text-on-surface tabular-nums inline-block" dir="ltr">
@@ -569,7 +569,7 @@ export function PlaygroundZone({
       </section>
 
       {/* 4-Sector Chapter Bar */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5" role="group" aria-label={t.chaptersAria}>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5" role="group" aria-label={t.chaptersAria}>
         {PLAYGROUND_SECTORS.map((sec) => {
           const items = PLAYGROUND_LEVELS.filter((lv) => lv.sector === sec.id);
           const doneCount = items.filter((lv) => completedIds.includes(lv.id)).length;
@@ -582,7 +582,7 @@ export function PlaygroundZone({
               type="button"
               disabled={isRunning}
               onClick={() => handleSelectSector(sec.id)}
-              className={`rounded-[16px] border px-3.5 py-3 text-start transition-all cursor-pointer flex items-center justify-between gap-2 disabled:opacity-60 ${
+              className={`rounded-[14px] sm:rounded-[16px] border px-2.5 py-2 sm:px-3.5 sm:py-3 text-start transition-all cursor-pointer flex items-center justify-between gap-1.5 sm:gap-2 disabled:opacity-60 min-w-0 ${
                 isSelected
                   ? 'bg-secondary-container/65 border-secondary text-on-surface shadow-sm'
                   : sectorUnlocked
@@ -591,15 +591,15 @@ export function PlaygroundZone({
               }`}
             >
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-xs font-bold truncate flex items-center gap-1.5">
+                <span className="font-display text-[11.5px] sm:text-xs font-bold truncate flex items-center gap-1.5">
                   {!sectorUnlocked && <Lock className="w-3 h-3 text-secondary shrink-0" aria-hidden="true" />}
                   <span className="truncate">{secText.title}</span>
                 </span>
-                <span className="font-body text-[11px] opacity-80 truncate">{secText.subtitle}</span>
+                <span className="hidden sm:block font-body text-[11px] opacity-80 truncate">{secText.subtitle}</span>
               </div>
               <span
                 dir="ltr"
-                className={`font-code text-xs font-semibold tabular-nums shrink-0 ${
+                className={`font-code text-[11px] sm:text-xs font-semibold tabular-nums shrink-0 ${
                   doneCount === items.length
                     ? 'text-primary'
                     : sectorUnlocked
@@ -614,8 +614,12 @@ export function PlaygroundZone({
         })}
       </div>
 
-      {/* Sector Level Selector Tabs (6 levels per chapter) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" role="tablist" aria-label={t.levelsAria}>
+      {/* Sector Level Selector Tabs (6 levels per chapter — horizontal swipe strip on mobile) */}
+      <div
+        className="flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 no-scrollbar sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:overflow-visible sm:pb-0"
+        role="tablist"
+        aria-label={t.levelsAria}
+      >
         {sectorLevels.map(({ lv, idx }) => {
           const active = idx === levelIdx;
           const done = completedIds.includes(lv.id);
@@ -629,7 +633,7 @@ export function PlaygroundZone({
               aria-selected={active}
               disabled={isRunning}
               onClick={() => handleSelectLevel(idx)}
-              className={`px-3 py-2 rounded-[12px] border text-xs font-medium flex flex-col items-start gap-1 transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`w-[42vw] min-w-[138px] max-w-[168px] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:max-w-none px-3 py-2 rounded-[12px] border text-xs font-medium flex flex-col items-start gap-1 transition-colors cursor-pointer disabled:opacity-60 ${
                 active
                   ? 'bg-secondary-container/60 border-secondary/50 text-on-surface'
                   : unlocked
@@ -682,23 +686,23 @@ export function PlaygroundZone({
       )}
 
       {/* Main Arena */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Visual Grid Stage (6 cols) */}
-        <section className="lg:col-span-6 rounded-[24px] bg-surface-container-low/90 border border-outline p-6 card-glow-amber flex flex-col gap-5">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div>
+        <section className="lg:col-span-6 min-w-0 rounded-[20px] sm:rounded-[24px] bg-surface-container-low/90 border border-outline p-3 sm:p-6 card-glow-amber flex flex-col gap-3 sm:gap-5">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-title text-lg font-bold text-on-surface">{getLevelText(level).title}</h2>
+                <h2 className="font-title text-base sm:text-lg font-bold text-on-surface">{getLevelText(level).title}</h2>
                 <span
                   dir="ltr"
-                  className="px-2 py-0.5 rounded-full bg-secondary-container/60 border border-secondary/35 font-code text-[11px] text-secondary"
+                  className="px-2 py-0.5 rounded-full bg-secondary-container/60 border border-secondary/35 font-code text-[10.5px] sm:text-[11px] text-secondary"
                 >
                   {level.conceptBadge}
                 </span>
               </div>
-              <p className="font-body text-sm text-on-surface-variant mt-1">{getLevelText(level).subtitle}</p>
+              <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-0.5 sm:mt-1">{getLevelText(level).subtitle}</p>
             </div>
-            <div className="flex flex-col items-end gap-1">
+            <div className="flex sm:flex-col items-center sm:items-end gap-3 sm:gap-1">
               <span className="font-code text-xs text-secondary tabular-nums inline-block" dir="ltr">
                 {`${locale === 'en' ? 'Fuel' : 'سوخت'}: ${collected.length} / ${level.fuels.length}`}
               </span>
@@ -710,7 +714,7 @@ export function PlaygroundZone({
 
           {/* 5x5, 6x6, 7x7 or 8x8 Space Grid */}
           <div
-            className={`w-full max-w-md mx-auto grid ${gridColsClass} gap-1 sm:gap-1.5 p-3 rounded-[16px] bg-surface border border-outline`}
+            className={`w-full max-w-[248px] sm:max-w-md mx-auto grid ${gridColsClass} gap-1 sm:gap-1.5 p-1.5 sm:p-3 rounded-[14px] sm:rounded-[16px] bg-surface border border-outline`}
             dir="ltr"
           >
             {Array.from({ length: level.gridSize * level.gridSize }).map((_, idx) => {
@@ -727,7 +731,7 @@ export function PlaygroundZone({
               return (
                 <div
                   key={key}
-                  className={`aspect-square rounded-[8px] sm:rounded-[10px] border flex items-center justify-center relative transition-colors duration-200 ${
+                  className={`aspect-square rounded-[7px] sm:rounded-[10px] border flex items-center justify-center relative transition-colors duration-200 ${
                     isObstacle
                       ? 'bg-error/15 border-error/40'
                       : isGoal
@@ -741,22 +745,22 @@ export function PlaygroundZone({
                 >
                   {isObstacle && (
                     <span
-                      className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-error/60 border border-error"
+                      className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-error/60 border border-error"
                       title={locale === 'en' ? 'Asteroid' : 'شهاب‌سنگ'}
                     />
                   )}
                   {isGoal && !isRobot && (
-                    <span className="font-code text-[9px] sm:text-[10px] font-semibold text-primary">PAD</span>
+                    <span className="font-code text-[8px] sm:text-[10px] font-semibold text-primary">PAD</span>
                   )}
                   {hasFuel && !isRobot && (
-                    <Fuel className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-violet-neon" aria-label={t.fuelAria} />
+                    <Fuel className="w-3 h-3 sm:w-4 sm:h-4 text-violet-neon" aria-label={t.fuelAria} />
                   )}
                   {isTrail && !isGoal && !hasFuel && (
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary/55" aria-hidden="true" />
                   )}
                   {isRobot && (
                     <Rocket
-                      className="w-4 h-4 sm:w-5 sm:h-5 text-secondary transition-transform duration-200"
+                      className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-secondary transition-transform duration-200"
                       aria-label={t.rocketAria}
                     />
                   )}
@@ -766,7 +770,7 @@ export function PlaygroundZone({
           </div>
 
           <div
-            className={`rounded-[12px] border px-4 py-3 text-sm font-body flex flex-wrap items-center justify-between gap-2.5 ${
+            className={`rounded-[12px] border px-3 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm font-body flex flex-wrap items-center justify-between gap-2.5 ${
               statusMessage.tone === 'success'
                 ? 'bg-primary-container/40 border-primary/40 text-on-primary-container'
                 : statusMessage.tone === 'error'
@@ -779,7 +783,7 @@ export function PlaygroundZone({
               <button
                 type="button"
                 onClick={() => handleSelectLevel(levelIdx + 1, true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-primary text-on-primary text-xs font-semibold hover:brightness-110 cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-[10px] bg-primary text-on-primary text-xs font-semibold hover:brightness-110 cursor-pointer shrink-0"
               >
                 <span>{t.nextLevel}</span>
                 <FwdArrow className="w-3.5 h-3.5" aria-hidden="true" />
@@ -789,45 +793,49 @@ export function PlaygroundZone({
         </section>
 
         {/* Block Builder + Live Equivalent Code Deck (6 cols) */}
-        <section className="lg:col-span-6 rounded-[24px] bg-surface-container-low/90 border border-outline p-5 flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
+        <section className="lg:col-span-6 min-w-0 rounded-[20px] sm:rounded-[24px] bg-surface-container-low/90 border border-outline p-3.5 sm:p-5 flex flex-col gap-3.5 sm:gap-5">
+          {/* Palette (1) */}
+          <div className="order-1 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-title text-base font-bold text-on-surface">{t.paletteTitle}</h3>
+              <h3 className="font-title text-sm sm:text-base font-bold text-on-surface">{t.paletteTitle}</h3>
               <button
                 type="button"
                 onClick={applyHint}
-                className="inline-flex items-center gap-1 text-xs font-medium text-secondary hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-[8px] text-xs font-medium text-secondary hover:underline cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.loadHint}</span>
               </button>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
               {(['RIGHT', 'LEFT', 'UP', 'DOWN', 'COLLECT', 'IF_FUEL_COLLECT', 'STEP_IF_CLEAR'] as BlockCommand[]).map((cmd) => {
                 const { Icon, badgeClass } = CMD_META[cmd];
-                const isWide = cmd === 'IF_FUEL_COLLECT' || cmd === 'STEP_IF_CLEAR';
+                const colSpanClass =
+                  cmd === 'COLLECT' || cmd === 'IF_FUEL_COLLECT'
+                    ? 'col-span-2'
+                    : cmd === 'STEP_IF_CLEAR'
+                    ? 'col-span-4 sm:col-span-4'
+                    : 'col-span-1';
                 return (
                   <button
                     key={cmd}
                     type="button"
                     disabled={isRunning}
                     onClick={() => addBlock(cmd)}
-                    className={`px-2.5 py-2 rounded-[12px] bg-surface border border-outline hover:border-secondary/50 text-on-surface text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
-                      isWide ? 'col-span-2' : ''
-                    }`}
+                    className={`px-1.5 sm:px-2.5 py-2 sm:py-2 min-h-[44px] sm:min-h-[40px] rounded-[12px] bg-surface border border-outline hover:border-secondary/50 active:scale-95 text-on-surface text-[11px] sm:text-xs font-medium inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer disabled:opacity-50 ${colSpanClass}`}
                   >
                     <Icon className={`w-3.5 h-3.5 ${badgeClass} shrink-0`} aria-hidden="true" />
-                    <span className="truncate">{getCmdLabel(cmd)}</span>
+                    <span className="truncate max-w-full">{getCmdLabel(cmd)}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Program Queue with Loop Multipliers */}
-          <div className="flex flex-col gap-2">
+          {/* Program Queue with Loop Multipliers (2) */}
+          <div className="order-2 flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <span className="font-body text-sm font-semibold text-on-surface">
+              <span className="font-body text-xs sm:text-sm font-semibold text-on-surface">
                 {locale === 'en' ? 'Program Queue (click ×1 to repeat)' : 'صف دستورات (روی ×1 کلیک کن تا تکرار شود)'}
               </span>
               <span className="font-code text-xs text-on-surface-variant tabular-nums" dir="ltr">
@@ -835,9 +843,9 @@ export function PlaygroundZone({
               </span>
             </div>
 
-            <div className="min-h-28 max-h-48 overflow-y-auto rounded-[16px] bg-surface border border-outline p-3 flex flex-wrap gap-2 content-start">
+            <div className="min-h-24 sm:min-h-28 max-h-44 sm:max-h-48 overflow-y-auto rounded-[16px] bg-surface border border-outline p-2.5 sm:p-3 flex flex-wrap gap-2 content-start">
               {queue.length === 0 ? (
-                <p className="text-xs text-on-surface-variant w-full text-center py-6">
+                <p className="text-xs text-on-surface-variant w-full text-center py-5 sm:py-6">
                   {t.emptyBlocks}
                 </p>
               ) : (
@@ -849,7 +857,7 @@ export function PlaygroundZone({
                   return (
                     <div
                       key={`${block.cmd}-${idx}`}
-                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-[10px] border px-2.5 py-1.5 min-h-[36px] text-xs font-medium transition-colors ${
                         isCurrent
                           ? 'bg-secondary text-on-secondary border-secondary'
                           : 'bg-surface-container-low border-outline text-on-surface'
@@ -860,7 +868,7 @@ export function PlaygroundZone({
                         disabled={isRunning}
                         onClick={() => removeBlock(idx)}
                         title={locale === 'en' ? 'Click to remove' : 'برای حذف کلیک کن'}
-                        className="inline-flex items-center gap-1.5 cursor-pointer hover:text-error"
+                        className="inline-flex items-center gap-1.5 cursor-pointer hover:text-error min-h-[24px]"
                       >
                         <span className="font-code text-[10px] opacity-70 tabular-nums">{idx + 1}</span>
                         <Icon
@@ -877,7 +885,7 @@ export function PlaygroundZone({
                           onClick={() => cycleRepeat(idx)}
                           title={locale === 'en' ? `Repeat up to ×${MAX_REPEAT}` : `تنظیم تعداد تکرار تا ×${MAX_REPEAT}`}
                           dir="ltr"
-                          className={`ms-1 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-code text-[10px] font-bold cursor-pointer ${
+                          className={`ms-1 inline-flex items-center gap-0.5 px-2 py-1 min-h-[28px] rounded-[7px] font-code text-[11px] font-bold cursor-pointer ${
                             repeat > 1
                               ? 'bg-violet-neon/25 text-violet-neon border border-violet-neon/40'
                               : 'bg-surface border border-outline text-on-surface-variant hover:text-on-surface'
@@ -894,8 +902,8 @@ export function PlaygroundZone({
             </div>
           </div>
 
-          {/* Live Equivalent Code Bridge */}
-          <div className="flex flex-col gap-2">
+          {/* Live Equivalent Code Bridge (order-4 on mobile so Controls sit directly under Queue; order-3 on desktop) */}
+          <div className="order-4 lg:order-3 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface">
                 <Code2 className="w-4 h-4 text-primary" aria-hidden="true" />
@@ -925,7 +933,7 @@ export function PlaygroundZone({
 
             <div
               dir="ltr"
-              className="rounded-[14px] bg-surface border border-outline p-3 font-code text-xs leading-relaxed max-h-40 overflow-y-auto flex flex-col gap-1"
+              className="rounded-[14px] bg-surface border border-outline p-3 font-code text-xs leading-relaxed max-h-36 sm:max-h-40 overflow-y-auto flex flex-col gap-1"
             >
               {generatedCodeLines.length === 0 ? (
                 <span className="text-on-surface-variant/70">{t.liveCodePlaceholder}</span>
@@ -946,13 +954,13 @@ export function PlaygroundZone({
             </div>
           </div>
 
-          {/* Controls + Speed Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+          {/* Controls + Speed Toggle (order-3 on mobile right below Queue; order-4 on desktop) */}
+          <div className="order-3 lg:order-4 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => resetSimulation(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[12px] bg-surface-container border border-outline hover:border-outline-variant text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-[12px] bg-surface-container border border-outline hover:border-outline-variant text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.resetBtn}</span>
@@ -961,13 +969,13 @@ export function PlaygroundZone({
                 type="button"
                 disabled={isRunning || queue.length === 0}
                 onClick={() => resetSimulation(false)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[12px] bg-surface-container border border-outline hover:border-error/50 text-xs font-medium text-on-surface-variant hover:text-error cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-[12px] bg-surface-container border border-outline hover:border-error/50 text-xs font-medium text-on-surface-variant hover:text-error cursor-pointer disabled:opacity-50"
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.clearBtn}</span>
               </button>
 
-              <div className="inline-flex items-center gap-1 rounded-[10px] bg-surface border border-outline p-1" role="group" aria-label={t.speedAria}>
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-[10px] bg-surface border border-outline p-1" role="group" aria-label={t.speedAria}>
                 <Gauge className="w-3.5 h-3.5 text-on-surface-variant mx-1" aria-hidden="true" />
                 {([
                   { id: 'slow', label: locale === 'en' ? 'Slow' : 'آرام' },
@@ -979,7 +987,7 @@ export function PlaygroundZone({
                     type="button"
                     disabled={isRunning}
                     onClick={() => setSpeed(sp.id)}
-                    className={`px-2 py-0.5 rounded-[7px] text-[11px] font-medium cursor-pointer ${
+                    className={`px-2 py-1 rounded-[7px] text-[11px] font-medium cursor-pointer ${
                       speed === sp.id
                         ? 'bg-secondary-container text-on-secondary-container'
                         : 'text-on-surface-variant hover:text-on-surface'
@@ -995,7 +1003,7 @@ export function PlaygroundZone({
               type="button"
               disabled={isRunning}
               onClick={runQueue}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[12px] bg-secondary text-on-secondary font-label text-sm font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer disabled:opacity-60"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-[12px] bg-secondary text-on-secondary font-label text-sm font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer disabled:opacity-60"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
               <span>{t.runBtn}</span>

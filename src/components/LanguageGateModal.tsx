@@ -11,17 +11,17 @@ export function LanguageGateModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="lang-gate-heading"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 cyber-grid-bg overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-6 cyber-grid-bg overflow-y-auto"
     >
-      <div className="w-full max-w-2xl rounded-[28px] bg-surface-container-low/92 border border-outline backdrop-blur-xl shadow-2xl p-6 sm:p-10 flex flex-col items-center gap-7 card-enter card-glow-slate">
+      <div className="w-full max-w-2xl my-auto rounded-[24px] sm:rounded-[28px] bg-surface-container-low/92 border border-outline backdrop-blur-xl shadow-2xl p-5 sm:p-10 flex flex-col items-center gap-5 sm:gap-7 card-enter card-glow-slate">
         {/* Brand Identity */}
-        <div className="flex flex-col items-center gap-3 text-center" dir="ltr">
+        <div className="flex flex-col items-center gap-2 sm:gap-3 text-center" dir="ltr">
           <img
             src="/assets/aistudio/Neon_Cyber_G_Terminal_Icon_1d8f9c31.png"
             alt="GODWAP"
             width={72}
             height={72}
-            className="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain"
+            className="w-14 h-14 sm:w-[72px] sm:h-[72px] object-contain"
           />
           <div className="flex flex-col items-center gap-1">
             <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-on-surface">

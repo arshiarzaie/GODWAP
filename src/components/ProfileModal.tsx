@@ -180,23 +180,23 @@ export function ProfileModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="profile-modal-title"
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-2.5 sm:p-4 bg-black/70 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-surface-container-low border border-outline shadow-2xl flex flex-col">
+      <div className="w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-[24px] bg-surface-container-low border border-outline shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-surface-container-low/95 backdrop-blur-md border-b border-outline px-6 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-[14px] bg-secondary-container/70 border border-secondary/50 flex items-center justify-center text-secondary">
+        <div className="sticky top-0 z-10 bg-surface-container-low/95 backdrop-blur-md border-b border-outline px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[14px] bg-secondary-container/70 border border-secondary/50 flex items-center justify-center text-secondary shrink-0">
               <Crown className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div>
-              <h2 id="profile-modal-title" className="font-display text-lg font-bold text-on-surface">
+            <div className="min-w-0">
+              <h2 id="profile-modal-title" className="font-display text-base sm:text-lg font-bold text-on-surface truncate">
                 {t.title}
               </h2>
-              <p className="font-body text-xs text-on-surface-variant">
+              <p className="font-body text-xs text-on-surface-variant truncate">
                 {t.levelLine(rankInfo.current.level, rankInfo.current.title)}
               </p>
             </div>
@@ -206,13 +206,13 @@ export function ProfileModal({
             type="button"
             onClick={onClose}
             aria-label={t.closeAria}
-            className="p-2 rounded-[10px] bg-surface border border-outline text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-[10px] bg-surface border border-outline text-on-surface-variant hover:text-on-surface cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-4 sm:p-5 flex flex-col gap-4">
+        <div className="p-3.5 sm:p-5 flex flex-col gap-4">
           {/* Rank Progress Card */}
           <section className="rounded-[20px] bg-surface border border-outline p-4 flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -280,7 +280,7 @@ export function ProfileModal({
                   </span>
                 </div>
                 <div
-                  className="grid grid-cols-14 gap-1.5"
+                  className="grid grid-cols-7 sm:grid-cols-14 gap-1.5"
                   dir="ltr"
                   role="img"
                   aria-label={
@@ -401,7 +401,7 @@ export function ProfileModal({
               <button
                 type="button"
                 onClick={handleExportClick}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-[12px] bg-primary text-on-primary text-xs font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-[12px] bg-primary text-on-primary text-xs font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.exportBtn}</span>
@@ -417,7 +417,7 @@ export function ProfileModal({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-[12px] bg-surface-container-low border border-outline hover:border-secondary/50 text-xs font-medium text-on-surface cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-[12px] bg-surface-container-low border border-outline hover:border-secondary/50 text-xs font-medium text-on-surface cursor-pointer"
               >
                 <Upload className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                 <span>{t.importBtn}</span>
@@ -427,25 +427,25 @@ export function ProfileModal({
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[12px] border border-outline hover:border-error/50 text-xs font-medium text-on-surface-variant hover:text-error cursor-pointer ms-auto"
+                  className="inline-flex items-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-[12px] border border-outline hover:border-error/50 text-xs font-medium text-on-surface-variant hover:text-error cursor-pointer sm:ms-auto"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t.resetBtn}</span>
                 </button>
               ) : (
-                <div className="inline-flex items-center gap-2 ms-auto bg-error/10 border border-error/40 rounded-[12px] px-3 py-1.5">
+                <div className="inline-flex flex-wrap items-center gap-2 sm:ms-auto bg-error/10 border border-error/40 rounded-[12px] px-3 py-1.5">
                   <span className="text-[11px] text-error font-medium">{t.confirmQuestion}</span>
                   <button
                     type="button"
                     onClick={handleConfirmReset}
-                    className="px-2 py-0.5 rounded bg-error text-on-error text-[11px] font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-error text-on-error text-[11px] font-bold cursor-pointer"
                   >
                     {t.confirmYes}
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-2 py-0.5 rounded bg-surface-container-low text-on-surface text-[11px] cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-surface-container-low text-on-surface text-[11px] cursor-pointer"
                   >
                     {tc.cancel}
                   </button>

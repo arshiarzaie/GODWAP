@@ -18,7 +18,7 @@ export function DailyQuestsCard({ quests, onClaimQuest, onNavigateQuest }: Daily
   return (
     <section
       aria-label={t.sectionAria}
-      className="rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md p-5 sm:p-6 flex flex-col gap-4 card-enter card-enter-delay-4 card-glow-slate bento-card-motion"
+      className="min-w-0 rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md p-4 sm:p-6 flex flex-col gap-4 card-enter card-enter-delay-4 card-glow-slate bento-card-motion"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
@@ -39,13 +39,13 @@ export function DailyQuestsCard({ quests, onClaimQuest, onNavigateQuest }: Daily
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 no-scrollbar md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:pb-0">
         {quests.map((q) => {
           const pct = Math.round((q.current / Math.max(1, q.target)) * 100);
           return (
             <div
               key={q.id}
-              className={`group rounded-[16px] border p-4 flex flex-col justify-between gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
+              className={`w-[72vw] min-w-[220px] max-w-[255px] shrink-0 snap-start md:w-auto md:min-w-0 md:max-w-none group rounded-[16px] border p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 sm:gap-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 ${
                 q.claimed
                   ? 'bg-primary-container/25 border-primary/40 hover:border-primary/65'
                   : q.completed
@@ -58,7 +58,7 @@ export function DailyQuestsCard({ quests, onClaimQuest, onNavigateQuest }: Daily
                   <span className="font-title text-sm font-bold text-on-surface transition-colors duration-200 group-hover:text-secondary">
                     {q.title}
                   </span>
-                  <span className="font-code text-xs text-secondary tabular-nums" dir="ltr">
+                  <span className="font-code text-xs text-secondary tabular-nums shrink-0" dir="ltr">
                     +{q.rewardXp} XP
                   </span>
                 </div>

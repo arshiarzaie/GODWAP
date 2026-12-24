@@ -1,4 +1,4 @@
-import { useMemo, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { useMemo, useRef, type KeyboardEvent, type SyntheticEvent } from 'react';
 
 interface CodeEditorProps {
   value: string;
@@ -156,6 +156,30 @@ const CLOSE_PAIRS: Record<string, string> = {
   '`': '`',
 };
 
+interface QuickSymbol {
+  label: string;
+  insert: string;
+  cursorOffset?: number;
+}
+
+const MOBILE_QUICK_SYMBOLS: QuickSymbol[] = [
+  { label: 'Tab', insert: '    ' },
+  { label: '()', insert: '()', cursorOffset: 1 },
+  { label: '{}', insert: '{}', cursorOffset: 1 },
+  { label: '[]', insert: '[]', cursorOffset: 1 },
+  { label: ':', insert: ':' },
+  { label: '""', insert: '""', cursorOffset: 1 },
+  { label: "''", insert: "''", cursorOffset: 1 },
+  { label: '=', insert: ' = ' },
+  { label: '=>', insert: ' => ' },
+  { label: '+', insert: ' + ' },
+  { label: '-', insert: ' - ' },
+  { label: '<', insert: '<' },
+  { label: '>', insert: '>' },
+  { label: ';', insert: ';' },
+  { label: '_', insert: '_' },
+];
+
 function tokenizeLine(line: string): CodeToken[] {
   const tokens: CodeToken[] = [];
   const regex = /(\/\/.*$|#.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*!?|[()[\]{}.,:;+\-*/%=<>!&|]+|\s+)/gm;
@@ -214,6 +238,7 @@ export function CodeEditor({
   commentPrefix = '//',
   onCursorChange,
 }: CodeEditorProps) {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const lines = useMemo(() => (value ? value.split('\n') : ['']), [value]);
   const rowCount = Math.max(minRows, lines.length);
 
@@ -222,6 +247,32 @@ export function CodeEditor({
   const reportCursor = (e: SyntheticEvent<HTMLTextAreaElement>) => {
     if (!onCursorChange) return;
     onCursorChange(computeCursorPos(e.currentTarget.value, e.currentTarget.selectionStart));
+  };
+
+  const insertSnippet = (item: QuickSymbol) => {
+    const el = textareaRef.current;
+    const start = el ? el.selectionStart : value.length;
+    const end = el ? el.selectionEnd : value.length;
+    const selectedText = value.slice(start, end);
+
+    let inserted = item.insert;
+    let nextCursor = start + (item.cursorOffset ?? inserted.length);
+
+    if (selectedText && item.cursorOffset !== undefined && item.insert.length === 2) {
+      inserted = `${item.insert[0]}${selectedText}${item.insert[1]}`;
+      nextCursor = start + inserted.length;
+    }
+
+    const next = `${value.slice(0, start)}${inserted}${value.slice(end)}`;
+    onChange(next);
+
+    window.requestAnimationFrame(() => {
+      if (!textareaRef.current) return;
+      textareaRef.current.focus();
+      textareaRef.current.selectionStart = nextCursor;
+      textareaRef.current.selectionEnd = nextCursor;
+      onCursorChange?.(computeCursorPos(next, nextCursor));
+    });
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -327,18 +378,61 @@ export function CodeEditor({
     }
   };
 
-  const textSizeClass = compact ? 'text-xs leading-[1.35rem]' : 'text-sm leading-6';
-  const rowMinHClass = compact ? 'min-h-[1.35rem]' : 'min-h-6';
-  const padClass = compact ? 'py-2.5 px-3' : 'py-4 px-4';
-  const gutterPadClass = compact ? 'py-2.5 px-2.5 text-[11px] leading-[1.35rem]' : 'py-4 px-3 text-xs leading-6';
+  const textSizeClass = compact
+    ? 'text-xs leading-[1.35rem]'
+    : 'text-[13px] sm:text-sm leading-[1.45rem] sm:leading-6';
+  const rowMinHClass = compact ? 'min-h-[1.35rem]' : 'min-h-[1.45rem] sm:min-h-6';
+  const padClass = compact ? 'py-2.5 px-2.5 sm:px-3' : 'py-3 px-2.5 sm:py-4 sm:px-4';
+  const gutterPadClass = compact
+    ? 'py-2.5 px-2 sm:px-2.5 text-[11px] leading-[1.35rem]'
+    : 'py-3 px-2 sm:py-4 sm:px-3 text-[11px] sm:text-xs leading-[1.45rem] sm:leading-6';
+
+  const scrollHeightConstraint = maxHeightClass
+    ? maxHeightClass
+    : compact
+    ? ''
+    : 'max-h-[42dvh] sm:max-h-none';
 
   const wrapperClass = embedded
     ? `bg-transparent overflow-y-auto overflow-x-hidden ${maxHeightClass ?? ''}`
-    : `rounded-[16px] bg-surface border border-outline overflow-hidden ${maxHeightClass ? `overflow-y-auto ${maxHeightClass}` : ''}`;
+    : `rounded-[16px] bg-surface border border-outline overflow-hidden flex flex-col`;
+
+  const scrollerClass = embedded
+    ? 'flex items-stretch min-h-full'
+    : `flex items-stretch min-h-full overflow-y-auto ${scrollHeightConstraint}`;
+
+  const symbolStrip = (
+    <div
+      className="md:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-2.5 py-2 bg-surface-container-low/95 border-t border-outline/70 shrink-0"
+      dir="ltr"
+      role="toolbar"
+      aria-label="Quick code symbols"
+    >
+      {MOBILE_QUICK_SYMBOLS.map((sym) => (
+        <button
+          key={sym.label}
+          type="button"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => insertSnippet(sym)}
+          className="px-2.5 min-w-[34px] min-h-[32px] rounded-[8px] bg-surface border border-outline hover:border-primary/60 active:bg-primary-container/40 font-code text-xs font-semibold text-on-surface shrink-0 cursor-pointer transition-colors"
+        >
+          {sym.label}
+        </button>
+      ))}
+      <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => insertSnippet({ label: commentPrefix, insert: `${commentPrefix} ` })}
+        className="px-2.5 min-w-[34px] min-h-[32px] rounded-[8px] bg-surface border border-outline hover:border-primary/60 active:bg-primary-container/40 font-code text-xs font-semibold text-on-surface-variant shrink-0 cursor-pointer transition-colors"
+      >
+        {commentPrefix}
+      </button>
+    </div>
+  );
 
   return (
     <div className={wrapperClass} dir="ltr">
-      <div className="flex items-stretch min-h-full">
+      <div className={scrollerClass}>
         {/* Line Numbers Gutter */}
         <div
           className={`${gutterPadClass} bg-surface-container/40 border-r border-outline/60 text-right select-none font-code text-outline-variant tabular-nums shrink-0`}
@@ -369,6 +463,7 @@ export function CodeEditor({
           </pre>
 
           <textarea
+            ref={textareaRef}
             value={value}
             onChange={(e) => {
               onChange(e.target.value);
@@ -388,6 +483,7 @@ export function CodeEditor({
           />
         </div>
       </div>
+      {!embedded && symbolStrip}
     </div>
   );
 }

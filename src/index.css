@@ -54,11 +54,21 @@
 }
 
 @layer base {
+  html,
   body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
     font-family: var(--font-body);
+    overflow-x: clip;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Retro-futuristic ambient grid */

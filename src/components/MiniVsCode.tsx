@@ -198,7 +198,9 @@ export function MiniVsCode({ compact = false, onRunSuccess, onOpenSandbox }: Min
   const textAlignClass = isRtl ? 'text-right' : 'text-left';
   const [activeLang, setActiveLang] = useState<BeginnerLanguage>('python');
   const [drafts, setDrafts] = useState<Record<BeginnerLanguage, string>>(loadDrafts);
-  const [explorerOpen, setExplorerOpen] = useState(!compact);
+  const [explorerOpen, setExplorerOpen] = useState(() =>
+    !compact && (typeof window === 'undefined' ? true : window.innerWidth >= 640),
+  );
   const [panelTab, setPanelTab] = useState<PanelTab>('terminal');
   const [cursor, setCursor] = useState({ line: 1, col: 1 });
   const [runState, setRunState] = useState<RunState>(INITIAL_RUN_STATE);
@@ -239,7 +241,7 @@ export function MiniVsCode({ compact = false, onRunSuccess, onOpenSandbox }: Min
     setCursor({ line: 1, col: 1 });
     setRunState(INITIAL_RUN_STATE);
     setPanelTab('terminal');
-    if (compact) {
+    if (compact || (typeof window !== 'undefined' && window.innerWidth < 640)) {
       setExplorerOpen(false);
     }
   };
@@ -345,16 +347,16 @@ export function MiniVsCode({ compact = false, onRunSuccess, onOpenSandbox }: Min
     >
       {/* Top Window Chrome */}
       <div
-        className="h-10 bg-[#141925] border-b border-outline/75 px-3 flex items-center justify-between gap-2 shrink-0"
+        className="h-10 bg-[#141925] border-b border-outline/75 px-2.5 sm:px-3 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0"
         dir="ltr"
       >
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-error/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-secondary/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-primary/80" />
           </div>
-          <span className="font-code text-[11px] font-medium text-on-surface-variant truncate pl-1">
+          <span className="font-code text-[11px] font-medium text-on-surface-variant truncate pl-0.5 sm:pl-1">
             {t.title}
           </span>
         </div>
@@ -477,7 +479,7 @@ export function MiniVsCode({ compact = false, onRunSuccess, onOpenSandbox }: Min
             className={`${
               compact
                 ? 'absolute inset-y-0 left-10 z-20 w-44 shadow-2xl'
-                : 'w-44 shrink-0'
+                : 'absolute inset-y-0 left-10 z-20 w-44 shadow-2xl sm:static sm:shadow-none sm:shrink-0'
             } bg-[#121722] border-r border-outline/70 flex flex-col select-none`}
             aria-label={t.explorerAria}
           >
@@ -571,8 +573,8 @@ export function MiniVsCode({ compact = false, onRunSuccess, onOpenSandbox }: Min
 
           {/* Integrated Bottom Terminal / Problems / Variables Panel */}
           <div className="border-t border-outline/75 bg-[#0b0e14] flex flex-col shrink-0">
-            <div className="h-7 px-2.5 border-b border-outline/50 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-3">
+            <div className="h-7 px-2.5 border-b border-outline/50 flex items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 overflow-x-auto no-scrollbar">
                 <button
                   type="button"
                   onClick={() => setPanelTab('terminal')}

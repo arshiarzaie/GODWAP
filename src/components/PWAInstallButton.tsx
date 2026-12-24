@@ -21,10 +21,12 @@ export function PWAInstallButton() {
         onClick={() => {
           void install();
         }}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container/80 border border-primary/40 text-on-primary-container hover:brightness-110 font-label text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+        aria-label={t.common.installApp}
+        title={t.common.installApp}
+        className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 min-h-[36px] sm:min-h-0 py-1.5 rounded-full bg-primary-container/80 border border-primary/40 text-on-primary-container hover:brightness-110 font-label text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
       >
         <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>{t.common.installApp}</span>
+        <span className="hidden md:inline">{t.common.installApp}</span>
       </button>
     );
   }
@@ -35,10 +37,12 @@ export function PWAInstallButton() {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-primary/40 text-on-surface font-label text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          aria-label={t.common.installIos}
+          title={t.common.installIos}
+          className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 min-h-[36px] sm:min-h-0 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-primary/40 text-on-surface font-label text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Download className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
-          <span>{t.common.installIos}</span>
+          <span className="hidden md:inline">{t.common.installIos}</span>
         </button>
 
         {showIOSGuide && (

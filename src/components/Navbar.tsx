@@ -136,7 +136,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-surface/80 border-b border-outline">
       <nav
-        className="max-w-7xl mx-auto px-4 sm:px-page-margin h-16 flex items-center justify-between gap-3 relative"
+        className="max-w-7xl mx-auto px-3 sm:px-page-margin h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3 relative"
         aria-label={t.nav.mainNavLabel}
       >
         {/* Start Side: Logo "GODWAP" */}
@@ -144,14 +144,14 @@ export function Navbar({
           type="button"
           onClick={onGoHome}
           title={rankTitle}
-          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md min-w-0 cursor-pointer"
+          className="flex items-center gap-2 sm:gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md shrink-0 cursor-pointer"
         >
           <img
             src="/assets/aistudio/Neon_Cyber_G_Terminal_Icon_1d8f9c31.png"
             alt={t.nav.logoAlt}
             width={44}
             height={44}
-            className="w-11 h-11 shrink-0 object-contain transition-transform duration-150 ease-out group-hover:scale-105"
+            className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 object-contain transition-transform duration-150 ease-out group-hover:scale-105"
           />
           <div className="hidden sm:flex flex-col items-start text-left" dir="ltr">
             <span className="font-display text-[17px] leading-[20px] font-extrabold tracking-wide text-on-surface whitespace-nowrap">
@@ -164,7 +164,7 @@ export function Navbar({
         </button>
 
         {/* End Side: Language Toggle + PWA + Sandbox + Pomodoro + Lo-Fi + Streak + Profile/XP */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 min-w-0">
           {/* Compact FA | EN Language Switcher */}
           <div
             role="group"
@@ -176,7 +176,7 @@ export function Navbar({
               type="button"
               onClick={() => setLocale('fa')}
               aria-pressed={locale === 'fa'}
-              className={`px-2 py-1 rounded-full font-code text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-1.5 sm:px-2 py-1 rounded-full font-code text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 locale === 'fa'
                   ? 'bg-primary text-on-primary'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -188,7 +188,7 @@ export function Navbar({
               type="button"
               onClick={() => setLocale('en')}
               aria-pressed={locale === 'en'}
-              className={`px-2 py-1 rounded-full font-code text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-1.5 sm:px-2 py-1 rounded-full font-code text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 locale === 'en'
                   ? 'bg-violet-neon text-on-tertiary'
                   : 'text-on-surface-variant hover:text-on-surface'
@@ -206,7 +206,7 @@ export function Navbar({
             onClick={onOpenSandbox}
             aria-label={t.nav.sandboxLabel}
             title={t.nav.sandboxLabel}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-primary/50 text-on-surface text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 min-h-[34px] sm:min-h-0 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-primary/50 text-on-surface text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Terminal className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
             <span className="hidden lg:inline">{t.nav.sandbox}</span>
@@ -232,7 +232,7 @@ export function Navbar({
               onClick={() => setStudioOpen((v) => !v)}
               aria-expanded={studioOpen}
               aria-label={t.nav.pomoAria}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border text-xs font-code font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-[34px] sm:min-h-0 py-1.5 rounded-full border text-[11px] sm:text-xs font-code font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 pomoRunning
                   ? 'bg-primary-container/70 border-primary/50 text-on-primary-container'
                   : 'bg-surface-container-low/90 border-outline hover:border-primary/40 text-on-surface'
@@ -244,7 +244,7 @@ export function Navbar({
             </button>
 
             {studioOpen && (
-              <div className="absolute end-0 top-12 w-72 rounded-[20px] bg-surface-container-low border border-outline shadow-2xl p-4 flex flex-col gap-4 z-50">
+              <div className="fixed sm:absolute inset-x-3 sm:inset-x-auto sm:end-0 top-[62px] sm:top-12 w-auto sm:w-72 max-h-[calc(100dvh-76px)] overflow-y-auto rounded-[20px] bg-surface-container-low border border-outline shadow-2xl p-4 flex flex-col gap-4 z-50">
                 {/* Pomodoro Section */}
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-center justify-between">
@@ -357,7 +357,7 @@ export function Navbar({
             onClick={onToggleLofi}
             aria-pressed={isLofiPlaying}
             aria-label={t.nav.lofiAria}
-            className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-violet-neon/50 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-neon cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 min-h-[34px] sm:min-h-0 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-violet-neon/50 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-neon cursor-pointer shrink-0"
           >
             <Headphones className="w-4 h-4 text-violet-neon shrink-0" aria-hidden="true" />
             <span className="font-code text-xs font-medium text-on-surface whitespace-nowrap hidden sm:inline" dir="ltr">
@@ -388,7 +388,7 @@ export function Navbar({
             onClick={onOpenProfile}
             aria-label={t.nav.profileAria(xp)}
             title={t.nav.profileTitle}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-secondary/60 text-secondary font-code text-xs font-medium tabular-nums whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-[34px] sm:min-h-0 py-1.5 rounded-full bg-surface-container-low/90 border border-outline hover:border-secondary/60 text-secondary font-code text-[11px] sm:text-xs font-medium tabular-nums whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-secondary fill-secondary shrink-0" aria-hidden="true" />
             <span dir="ltr" className="whitespace-nowrap">

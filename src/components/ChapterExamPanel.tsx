@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -83,6 +83,8 @@ export function ChapterExamPanel({
     text: string;
     passed: boolean;
   } | null>(null);
+  const [mobileExamTab, setMobileExamTab] = useState<'theory' | 'coding'>('theory');
+  const mobileExamTabRef = useRef<HTMLDivElement>(null);
 
   const localizeEval = (raw: BeginnerEvaluation): BeginnerEvaluation => {
     if (!isEn) return raw;
@@ -171,7 +173,7 @@ export function ChapterExamPanel({
       className="flex flex-col gap-6"
     >
       {/* Exam Intro Header Card */}
-      <div className="rounded-[24px] bg-surface-container-low/90 border border-violet-neon/45 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 card-glow-violet">
+      <div className="rounded-[24px] bg-surface-container-low/90 border border-violet-neon/45 p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 card-glow-violet">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -279,10 +281,49 @@ export function ChapterExamPanel({
         </div>
       )}
 
+      {/* Sticky Mobile Exam Switcher: Theory vs Coding Task */}
+      <div
+        role="tablist"
+        aria-label={isEn ? 'Exam sections' : 'بخش‌های امتحان فصل'}
+        className="lg:hidden sticky top-[58px] z-20 rounded-[14px] bg-surface-container/95 backdrop-blur-md border border-outline p-1 grid grid-cols-2 gap-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileExamTab === 'theory'}
+          onClick={() => setMobileExamTab('theory')}
+          className={`min-h-[42px] px-2.5 py-1.5 rounded-[10px] text-xs font-display font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            mobileExamTab === 'theory'
+              ? 'bg-tertiary-container border border-violet-neon/55 text-on-surface'
+              : 'text-on-surface-variant hover:text-on-surface'
+          }`}
+        >
+          <HelpCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{isEn ? '1. Theory Quiz' : '۱. سؤالات تئوری'}</span>
+          <span dir="ltr" className="font-code text-[10px] px-1.5 py-0.5 rounded-full bg-surface/80 text-primary shrink-0">
+            {Object.keys(answers).length}/{exam.questions.length}
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileExamTab === 'coding'}
+          onClick={() => setMobileExamTab('coding')}
+          className={`min-h-[42px] px-2.5 py-1.5 rounded-[10px] text-xs font-display font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            mobileExamTab === 'coding'
+              ? 'bg-primary-container border border-primary/55 text-on-primary-container'
+              : 'text-on-surface-variant hover:text-on-surface'
+          }`}
+        >
+          <Code2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{isEn ? '2. Coding Task' : '۲. کدنویسی امتحان'}</span>
+        </button>
+      </div>
+
       {/* Split Exam Area */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div ref={mobileExamTabRef} className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start scroll-mt-[114px]">
         {/* Part 1: Conceptual & Debugging Questions */}
-        <section className="lg:col-span-5 rounded-[24px] bg-surface-container-low/90 border border-outline p-5 sm:p-6 flex flex-col gap-4">
+        <section className={`${mobileExamTab === 'theory' ? 'flex' : 'hidden lg:flex'} lg:col-span-5 min-w-0 rounded-[20px] sm:rounded-[24px] bg-surface-container-low/90 border border-outline p-3.5 sm:p-6 flex-col gap-4`}>
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-outline">
             <div className="flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-violet-neon shrink-0" aria-hidden="true" />
@@ -343,7 +384,7 @@ export function ChapterExamPanel({
                               [q.id]: optIdx,
                             }))
                           }
-                          className={`w-full text-start px-3 py-2 rounded-[10px] border text-xs font-body transition-colors cursor-pointer ${
+                          className={`w-full text-start px-3 py-2.5 min-h-[42px] rounded-[10px] border text-xs font-body transition-colors cursor-pointer ${
                             showRightMark
                               ? 'bg-primary-container/40 border-primary text-primary'
                               : showWrongMark
@@ -373,10 +414,25 @@ export function ChapterExamPanel({
               );
             })}
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileExamTab('coding');
+              window.requestAnimationFrame(() => {
+                mobileExamTabRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }}
+            className="lg:hidden w-full justify-center inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[12px] bg-primary text-on-primary font-display text-xs font-bold hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+          >
+            <Code2 className="w-4 h-4" aria-hidden="true" />
+            <span>{isEn ? 'Continue to Coding Task' : 'رفتن به بخش کدنویسی امتحان'}</span>
+            <FwdArrow className="w-4 h-4" aria-hidden="true" />
+          </button>
         </section>
 
         {/* Part 2: Practical Coding Synthesis (No Answer Button!) */}
-        <section className="lg:col-span-7 rounded-[24px] bg-surface-container-low/90 border border-outline p-5 sm:p-6 flex flex-col gap-4">
+        <section className={`${mobileExamTab === 'coding' ? 'flex' : 'hidden lg:flex'} lg:col-span-7 min-w-0 rounded-[20px] sm:rounded-[24px] bg-surface-container-low/90 border border-outline p-3.5 sm:p-6 flex-col gap-4`}>
           <div className="flex flex-col gap-2.5 pb-4 border-b border-outline">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-body text-xs font-semibold text-primary flex items-center gap-1.5">
@@ -437,7 +493,7 @@ export function ChapterExamPanel({
               <button
                 type="button"
                 onClick={onResetCode}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-surface-container border border-outline text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-[12px] bg-surface-container border border-outline text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.resetBtn}</span>
@@ -446,7 +502,7 @@ export function ChapterExamPanel({
               <button
                 type="button"
                 onClick={handleSubmitExam}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[12px] bg-tertiary text-on-tertiary font-label text-xs font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] rounded-[12px] bg-tertiary text-on-tertiary font-label text-xs font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
                 <span>{t.submitBtn}</span>
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />

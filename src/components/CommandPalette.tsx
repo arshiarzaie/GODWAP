@@ -169,7 +169,7 @@ export function CommandPalette({ open, onClose, onAction }: CommandPaletteProps)
       role="dialog"
       aria-modal="true"
       aria-label={isEn ? 'Quick Command Palette' : 'دسترسی سریع GODWAP'}
-      className="fixed inset-0 z-[70] flex items-start justify-center pt-[12vh] px-4 bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-3 sm:px-4 bg-black/70 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -208,13 +208,13 @@ export function CommandPalette({ open, onClose, onAction }: CommandPaletteProps)
                 : 'پرش به بخش یا دستور دلخواه... (Esc برای بستن)'
             }
             aria-label={isEn ? 'Search commands' : 'جستجو در دستورات'}
-            className="flex-1 bg-transparent border-0 text-sm text-on-surface placeholder:text-on-surface-variant/75 focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent border-0 text-sm text-on-surface placeholder:text-on-surface-variant/75 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label={isEn ? 'Close command palette' : 'بستن پنجره دسترسی سریع'}
-            className="p-1.5 rounded-[8px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center rounded-[8px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>

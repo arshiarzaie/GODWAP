@@ -281,30 +281,30 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
       role="dialog"
       aria-modal="true"
       aria-labelledby="sandbox-modal-title"
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-5xl max-h-[92vh] overflow-hidden rounded-[24px] bg-surface-container-low border border-outline shadow-2xl flex flex-col">
+      <div className="w-full max-w-5xl max-h-[94dvh] overflow-hidden rounded-[24px] bg-surface-container-low border border-outline shadow-2xl flex flex-col">
         {/* Top Bar */}
-        <div className="bg-surface-container border-b border-outline px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[12px] bg-primary-container/70 border border-primary/40 flex items-center justify-center text-primary">
+        <div className="bg-surface-container border-b border-outline px-3.5 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-[12px] bg-primary-container/70 border border-primary/40 flex items-center justify-center text-primary shrink-0">
               <Terminal className="w-4 h-4" aria-hidden="true" />
             </div>
-            <div>
-              <h2 id="sandbox-modal-title" className="font-display text-base font-bold text-on-surface">
+            <div className="min-w-0">
+              <h2 id="sandbox-modal-title" className="font-display text-sm sm:text-base font-bold text-on-surface truncate">
                 {t.title}
               </h2>
-              <p className="font-body text-[11px] text-on-surface-variant">
+              <p className="font-body text-[11px] text-on-surface-variant truncate">
                 {t.subtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex flex-wrap rounded-[10px] bg-surface border border-outline p-0.5" dir="ltr">
+          <div className="flex items-center gap-2 max-w-full min-w-0">
+            <div className="flex overflow-x-auto flex-nowrap sm:inline-flex max-w-full no-scrollbar rounded-[10px] bg-surface border border-outline p-0.5 min-w-0" dir="ltr">
               {(['python', 'javascript', 'typescript', 'go', 'rust'] as BeginnerLanguage[]).map((key) => {
                 const active = lang === key;
                 return (
@@ -312,7 +312,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                     key={key}
                     type="button"
                     onClick={() => handleSwitchLang(key)}
-                    className={`px-2.5 py-1 rounded-[8px] font-code text-xs font-medium cursor-pointer transition-colors ${
+                    className={`px-2.5 min-h-[34px] py-1 rounded-[8px] font-code text-[11px] sm:text-xs font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-surface-container-high text-on-surface'
                         : 'text-on-surface-variant hover:text-on-surface'
@@ -328,7 +328,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
               type="button"
               onClick={onClose}
               aria-label={t.closeAria}
-              className="p-2 rounded-[10px] bg-surface border border-outline text-on-surface-variant hover:text-on-surface cursor-pointer"
+              className="w-9 h-9 sm:w-auto sm:h-auto sm:p-2 flex items-center justify-center rounded-[10px] bg-surface border border-outline text-on-surface-variant hover:text-on-surface cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -336,12 +336,12 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
           {/* Editor Column */}
-          <div className="lg:col-span-7 flex flex-col gap-3">
+          <div className="lg:col-span-7 min-w-0 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-body text-xs text-on-surface-variant inline-flex items-center gap-1">
+              <div className="flex overflow-x-auto no-scrollbar items-center gap-1.5 max-w-full">
+                <span className="font-body text-xs text-on-surface-variant inline-flex items-center gap-1 shrink-0">
                   <Sparkles className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                   {t.samples}
                 </span>
@@ -350,7 +350,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                     key={tpl.key}
                     type="button"
                     onClick={() => handleLoadTemplate(tpl.code)}
-                    className="px-2.5 py-1 rounded-[8px] bg-surface border border-outline hover:border-primary/50 text-[11px] font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                    className="px-2.5 py-1.5 min-h-[34px] rounded-[8px] bg-surface border border-outline hover:border-primary/50 text-[11px] font-medium text-on-surface-variant hover:text-on-surface cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {t.templateNames[tpl.key]}
                   </button>
@@ -376,7 +376,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                 <button
                   type="button"
                   onClick={() => handleLoadTemplate(STARTER_TEMPLATES[lang][0].code)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] bg-surface border border-outline hover:border-outline-variant text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[10px] bg-surface border border-outline hover:border-outline-variant text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t.resetSample}</span>
@@ -385,7 +385,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                   type="button"
                   onClick={handleCopyCode}
                   aria-label={locale === 'en' ? `Copy ${meta.ext}` : `کپی کد ${meta.ext}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] bg-surface border border-outline hover:border-primary/50 text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[10px] bg-surface border border-outline hover:border-primary/50 text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
                 >
                   {copied ? (
                     <Check className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
@@ -398,7 +398,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                   type="button"
                   onClick={handleDownloadFile}
                   aria-label={locale === 'en' ? `Download ${meta.ext}` : `دانلود ${meta.ext}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] bg-surface border border-outline hover:border-secondary/50 text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[10px] bg-surface border border-outline hover:border-secondary/50 text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                   <span>{locale === 'en' ? 'Download' : 'دانلود'}</span>
@@ -406,7 +406,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] bg-surface border border-outline hover:border-error/40 text-xs font-medium text-on-surface-variant hover:text-error cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-[10px] bg-surface border border-outline hover:border-error/40 text-xs font-medium text-on-surface-variant hover:text-error cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t.clear}</span>
@@ -416,7 +416,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
               <button
                 type="button"
                 onClick={handleRun}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[12px] bg-primary text-on-primary font-label text-sm font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] bg-primary text-on-primary font-label text-sm font-semibold hover:brightness-110 active:scale-95 transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 <span dir="ltr">Run Code</span>
@@ -425,7 +425,7 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
           </div>
 
           {/* Output Console Column */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="lg:col-span-5 min-w-0 flex flex-col gap-3">
             <div className="rounded-[16px] bg-surface border border-outline overflow-hidden flex flex-col min-h-[260px]">
               <div
                 className="bg-surface-container px-4 py-2 border-b border-outline flex items-center justify-between"
@@ -478,10 +478,10 @@ export function SandboxModal({ open, onClose, onRunExecuted, onError }: SandboxM
                   {output.vars.map(([k, v]) => (
                     <div
                       key={k}
-                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[8px] bg-surface-container-low border border-outline font-code text-[11px]"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[8px] bg-surface-container-low border border-outline font-code text-[11px] min-w-0"
                     >
-                      <span className="text-violet-neon font-medium">{k}</span>
-                      <span className="text-on-surface-variant truncate max-w-[180px]">{v}</span>
+                      <span className="text-violet-neon font-medium shrink-0">{k}</span>
+                      <span className="text-on-surface-variant truncate min-w-0">{v}</span>
                     </div>
                   ))}
                 </div>

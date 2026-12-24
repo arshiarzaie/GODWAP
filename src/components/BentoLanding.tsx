@@ -44,11 +44,11 @@ export function BentoLanding({
   const compassPct = Math.round((pathStats.compass.done / Math.max(1, pathStats.compass.total)) * 100);
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-10 lg:py-14 flex flex-col gap-10">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-6 sm:py-10 lg:py-14 flex flex-col gap-6 sm:gap-10">
       {/* 2. Hero Headline + Layout Switcher */}
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-1">
-        <div className="flex flex-col items-start text-start max-w-3xl">
-          <h1 className="font-display text-[30px] leading-[42px] md:text-[48px] md:leading-[62px] font-extrabold text-balance bg-gradient-to-l from-emerald-neon via-violet-neon to-amber-warm bg-clip-text text-transparent pb-1">
+        <div className="flex flex-col items-start text-start max-w-3xl min-w-0">
+          <h1 className="font-display text-[24px] leading-[34px] sm:text-[34px] sm:leading-[46px] md:text-[48px] md:leading-[62px] font-extrabold text-balance bg-gradient-to-l from-emerald-neon via-violet-neon to-amber-warm bg-clip-text text-transparent pb-1">
             {t.heroHeadline}
           </h1>
         </div>
@@ -86,11 +86,11 @@ export function BentoLanding({
         </div>
       </section>
 
-      {/* 3. Bento Grid: Top Row (7 cols + 5 cols) & Bottom Row (6 cols + 6 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Card 1: No-AI (Featured Wide Horizontal Card, 7 cols) */}
-        <article className="lg:col-span-7 group relative h-full rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md grid grid-cols-1 md:grid-cols-12 bento-card-motion card-sheen card-glow-emerald card-enter">
-          <div className="md:col-span-7 relative w-full min-h-64 h-full overflow-hidden bg-surface">
+      {/* 3. Bento Grid: Mobile (2-col featured + 2 side-by-side + terminal), Desktop (7+5 top row & 6+6 bottom row) */}
+      <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch">
+        {/* Card 1: No-AI (Featured Wide Horizontal Card, 2 cols mobile / 7 cols desktop) */}
+        <article className="col-span-2 lg:col-span-7 lg:order-1 min-w-0 group relative h-full rounded-[20px] sm:rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md grid grid-cols-12 bento-card-motion card-sheen card-glow-emerald card-enter">
+          <div className="col-span-5 md:col-span-7 relative w-full min-h-[164px] sm:min-h-[220px] md:min-h-64 h-full overflow-hidden bg-surface">
             <div
               className="absolute inset-0 bg-gradient-to-t from-primary/15 via-primary/5 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10"
               aria-hidden="true"
@@ -101,10 +101,10 @@ export function BentoLanding({
               pathKey="no-ai"
               className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
             />
-            <div className="absolute top-4 start-4 z-20 transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+            <div className="absolute top-2.5 sm:top-4 start-2.5 sm:start-4 z-20 transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
               <span
                 dir="ltr"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 border border-primary/40 text-on-primary-container font-code text-xs font-medium backdrop-blur-md"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-surface/85 border border-primary/40 text-on-primary-container font-code text-[10px] sm:text-xs font-medium backdrop-blur-md"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
                 <span>{t.noAi.badge}</span>
@@ -112,25 +112,25 @@ export function BentoLanding({
             </div>
           </div>
 
-          <div className="md:col-span-5 p-6 flex flex-col justify-between gap-6">
-            <div className="flex flex-col gap-2">
-              <h2 className="font-title text-[22px] leading-[32px] font-bold text-on-surface transition-colors duration-200 group-hover:text-primary">
+          <div className="col-span-7 md:col-span-5 p-3.5 sm:p-6 flex flex-col justify-between gap-3 sm:gap-6 min-w-0">
+            <div className="flex flex-col gap-1 sm:gap-2">
+              <h2 className="font-title text-[16px] leading-[23px] sm:text-[22px] sm:leading-[32px] font-bold text-on-surface transition-colors duration-200 group-hover:text-primary">
                 {t.noAi.title}
               </h2>
-              <p className="font-body text-[15px] leading-[25px] text-on-surface-variant">
+              <p className="font-body text-[12px] leading-[19px] sm:text-[15px] sm:leading-[25px] text-on-surface-variant line-clamp-3 sm:line-clamp-none">
                 {t.noAi.subtitle}
               </p>
             </div>
 
-            <footer className="flex flex-col gap-3">
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-body text-on-surface-variant">
+            <footer className="flex flex-col gap-2 sm:gap-3">
+              <div className="flex flex-col gap-1 sm:gap-1.5">
+                <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
+                  <span className="font-body text-on-surface-variant truncate">
                     {pathStats.noAi.done > 0
                       ? t.noAi.done(pathStats.noAi.done, pathStats.noAi.total)
                       : t.noAi.idle(pathStats.noAi.total)}
                   </span>
-                  <span dir="ltr" className="font-code text-primary tabular-nums">{noAiPct}%</span>
+                  <span dir="ltr" className="font-code text-primary tabular-nums shrink-0">{noAiPct}%</span>
                 </div>
                 <div className="w-full h-1 rounded-full bg-surface overflow-hidden">
                   <div className="h-full bg-primary transition-all duration-500 ease-out" style={{ width: `${noAiPct}%` }} />
@@ -139,11 +139,11 @@ export function BentoLanding({
               <button
                 type="button"
                 onClick={() => onOpenPath('no-ai')}
-                className="group/btn btn-vibe btn-glow-emerald w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[12px] bg-primary text-on-primary font-label text-sm font-semibold hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                className="group/btn btn-vibe btn-glow-emerald w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-[10px] sm:rounded-[12px] bg-primary text-on-primary font-label text-xs sm:text-sm font-semibold hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer whitespace-nowrap"
               >
-                <span>{pathStats.noAi.done > 0 ? t.noAi.ctaDone : t.noAi.ctaIdle}</span>
+                <span className="truncate">{pathStats.noAi.done > 0 ? t.noAi.ctaDone : t.noAi.ctaIdle}</span>
                 <DirArrow
-                  className={`w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${arrowHoverClass}`}
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${arrowHoverClass}`}
                   aria-hidden="true"
                 />
               </button>
@@ -151,8 +151,8 @@ export function BentoLanding({
           </div>
         </article>
 
-        {/* 4. Interactive Mini VS Code Workbench (Bento Tile, 5 cols) */}
-        <section id="terminal-preview" aria-label={t.terminalAria} className="lg:col-span-5 h-full min-h-[420px]">
+        {/* 4. Interactive Mini VS Code Workbench (Below Bento cards on mobile, top-right 5 cols on desktop) */}
+        <section id="terminal-preview" aria-label={t.terminalAria} className="col-span-2 order-4 lg:order-2 lg:col-span-5 min-w-0 h-full min-h-[360px] sm:min-h-[420px]">
           <MiniVsCode
             compact
             onRunSuccess={() => onAwardPreviewXp('no-ai')}
@@ -160,9 +160,9 @@ export function BentoLanding({
           />
         </section>
 
-        {/* Card 2: Playground (Bottom Row, 6 cols Horizontal) */}
-        <article className="lg:col-span-6 group relative h-full rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md grid grid-cols-1 sm:grid-cols-12 bento-card-motion card-sheen card-glow-amber card-enter card-enter-delay-2">
-          <div className="sm:col-span-7 relative w-full min-h-56 h-full overflow-hidden bg-surface">
+        {/* Card 2: Playground (Side-by-side 1 col on mobile / Bottom-start 6 cols on desktop) */}
+        <article className="col-span-1 order-2 lg:order-3 lg:col-span-6 min-w-0 group relative h-full rounded-[20px] sm:rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md flex flex-col sm:grid sm:grid-cols-12 bento-card-motion card-sheen card-glow-amber card-enter card-enter-delay-2">
+          <div className="sm:col-span-7 relative w-full h-28 sm:h-full sm:min-h-56 overflow-hidden bg-surface shrink-0">
             <div
               className="absolute inset-0 bg-gradient-to-t from-secondary/15 via-secondary/5 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10"
               aria-hidden="true"
@@ -173,33 +173,33 @@ export function BentoLanding({
               pathKey="playground"
               className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
             />
-            <div className="absolute top-4 start-4 z-20 transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 border border-secondary/40 text-on-secondary-container font-label text-xs font-medium backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true" />
-                <span>{t.playground.badge}</span>
+            <div className="absolute top-2 sm:top-4 start-2 sm:start-4 z-20 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 max-w-[calc(100%-1rem)]">
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-surface/85 border border-secondary/40 text-on-secondary-container font-label text-[10px] sm:text-xs font-medium backdrop-blur-md max-w-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
+                <span className="truncate">{t.playground.badge}</span>
               </span>
             </div>
           </div>
 
-          <div className="sm:col-span-5 p-6 flex flex-col justify-between gap-5">
-            <div className="flex flex-col gap-1.5">
-              <h2 className="font-title text-[22px] leading-[32px] font-bold text-on-surface transition-colors duration-200 group-hover:text-secondary">
+          <div className="sm:col-span-5 p-3 sm:p-6 flex-1 flex flex-col justify-between gap-2.5 sm:gap-5 min-w-0">
+            <div className="flex flex-col gap-1 sm:gap-1.5">
+              <h2 className="font-title text-[14px] leading-[20px] sm:text-[22px] sm:leading-[32px] font-bold text-on-surface transition-colors duration-200 group-hover:text-secondary">
                 {t.playground.title}
               </h2>
-              <p className="font-body text-[15px] leading-[25px] text-on-surface-variant">
+              <p className="font-body text-[11px] leading-[17px] sm:text-[15px] sm:leading-[25px] text-on-surface-variant line-clamp-2 sm:line-clamp-none">
                 {t.playground.subtitle}
               </p>
             </div>
 
-            <footer className="flex flex-col gap-3">
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-body text-on-surface-variant">
+            <footer className="flex flex-col gap-2 sm:gap-3">
+              <div className="flex flex-col gap-1 sm:gap-1.5">
+                <div className="flex items-center justify-between gap-1 text-[10px] sm:text-[11px]">
+                  <span className="font-body text-on-surface-variant truncate">
                     {pathStats.playground.done > 0
                       ? t.playground.done(pathStats.playground.done, pathStats.playground.total)
                       : t.playground.idle(pathStats.playground.total)}
                   </span>
-                  <span dir="ltr" className="font-code text-secondary tabular-nums">{playgroundPct}%</span>
+                  <span dir="ltr" className="font-code text-secondary tabular-nums shrink-0">{playgroundPct}%</span>
                 </div>
                 <div className="w-full h-1 rounded-full bg-surface overflow-hidden">
                   <div className="h-full bg-secondary transition-all duration-500 ease-out" style={{ width: `${playgroundPct}%` }} />
@@ -208,11 +208,11 @@ export function BentoLanding({
               <button
                 type="button"
                 onClick={() => onOpenPath('playground')}
-                className="group/btn btn-vibe btn-glow-amber w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[12px] bg-secondary text-on-secondary font-label text-sm font-semibold hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary cursor-pointer"
+                className="group/btn btn-vibe btn-glow-amber w-full inline-flex items-center justify-center gap-1 sm:gap-2 px-2.5 sm:px-5 py-2 sm:py-3 rounded-[10px] sm:rounded-[12px] bg-secondary text-on-secondary font-label text-[11px] sm:text-sm font-semibold hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary cursor-pointer whitespace-nowrap"
               >
-                <span>{pathStats.playground.done > 0 ? t.playground.ctaDone : t.playground.ctaIdle}</span>
+                <span className="truncate">{pathStats.playground.done > 0 ? t.playground.ctaDone : t.playground.ctaIdle}</span>
                 <DirArrow
-                  className={`w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${arrowHoverClass}`}
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${arrowHoverClass}`}
                   aria-hidden="true"
                 />
               </button>
@@ -220,9 +220,9 @@ export function BentoLanding({
           </div>
         </article>
 
-        {/* Card 3: Skill Compass (Bottom Row, 6 cols Horizontal) */}
-        <article className="lg:col-span-6 group relative h-full rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md grid grid-cols-1 sm:grid-cols-12 bento-card-motion card-sheen card-glow-violet card-enter card-enter-delay-3">
-          <div className="sm:col-span-7 relative w-full min-h-56 h-full overflow-hidden bg-surface">
+        {/* Card 3: Skill Compass (Side-by-side 1 col on mobile / Bottom-end 6 cols on desktop) */}
+        <article className="col-span-1 order-3 lg:order-4 lg:col-span-6 min-w-0 group relative h-full rounded-[20px] sm:rounded-[24px] bg-surface-container-low/85 border border-outline backdrop-blur-md flex flex-col sm:grid sm:grid-cols-12 bento-card-motion card-sheen card-glow-violet card-enter card-enter-delay-3">
+          <div className="sm:col-span-7 relative w-full h-28 sm:h-full sm:min-h-56 overflow-hidden bg-surface shrink-0">
             <div
               className="absolute inset-0 bg-gradient-to-t from-violet-neon/20 via-violet-neon/5 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10"
               aria-hidden="true"
@@ -233,33 +233,33 @@ export function BentoLanding({
               pathKey="compass"
               className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
             />
-            <div className="absolute top-4 start-4 z-20 transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/85 border border-violet-neon/45 text-on-tertiary-container font-label text-xs font-medium backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-neon" aria-hidden="true" />
-                <span>{t.compass.badge}</span>
+            <div className="absolute top-2 sm:top-4 start-2 sm:start-4 z-20 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 max-w-[calc(100%-1rem)]">
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-surface/85 border border-violet-neon/45 text-on-tertiary-container font-label text-[10px] sm:text-xs font-medium backdrop-blur-md max-w-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-violet-neon shrink-0" aria-hidden="true" />
+                <span className="truncate">{t.compass.badge}</span>
               </span>
             </div>
           </div>
 
-          <div className="sm:col-span-5 p-6 flex flex-col justify-between gap-5">
-            <div className="flex flex-col gap-1.5">
-              <h2 className="font-title text-[22px] leading-[32px] font-bold text-on-surface transition-colors duration-200 group-hover:text-violet-neon">
+          <div className="sm:col-span-5 p-3 sm:p-6 flex-1 flex flex-col justify-between gap-2.5 sm:gap-5 min-w-0">
+            <div className="flex flex-col gap-1 sm:gap-1.5">
+              <h2 className="font-title text-[14px] leading-[20px] sm:text-[22px] sm:leading-[32px] font-bold text-on-surface transition-colors duration-200 group-hover:text-violet-neon">
                 {t.compass.title}
               </h2>
-              <p className="font-body text-[15px] leading-[25px] text-on-surface-variant">
+              <p className="font-body text-[11px] leading-[17px] sm:text-[15px] sm:leading-[25px] text-on-surface-variant line-clamp-2 sm:line-clamp-none">
                 {t.compass.subtitle}
               </p>
             </div>
 
-            <footer className="flex flex-col gap-3">
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-body text-on-surface-variant">
+            <footer className="flex flex-col gap-2 sm:gap-3">
+              <div className="flex flex-col gap-1 sm:gap-1.5">
+                <div className="flex items-center justify-between gap-1 text-[10px] sm:text-[11px]">
+                  <span className="font-body text-on-surface-variant truncate">
                     {pathStats.compass.done > 0
                       ? t.compass.done(pathStats.compass.done, pathStats.compass.total)
                       : t.compass.idle(pathStats.compass.perLang)}
                   </span>
-                  <span dir="ltr" className="font-code text-violet-neon tabular-nums">{compassPct}%</span>
+                  <span dir="ltr" className="font-code text-violet-neon tabular-nums shrink-0">{compassPct}%</span>
                 </div>
                 <div className="w-full h-1 rounded-full bg-surface overflow-hidden">
                   <div className="h-full bg-violet-neon transition-all duration-500 ease-out" style={{ width: `${compassPct}%` }} />
@@ -268,11 +268,11 @@ export function BentoLanding({
               <button
                 type="button"
                 onClick={() => onOpenPath('compass')}
-                className="group/btn btn-vibe btn-glow-violet w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[12px] bg-tertiary text-on-tertiary font-label text-sm font-semibold hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-neon cursor-pointer"
+                className="group/btn btn-vibe btn-glow-violet w-full inline-flex items-center justify-center gap-1 sm:gap-2 px-2.5 sm:px-5 py-2 sm:py-3 rounded-[10px] sm:rounded-[12px] bg-tertiary text-on-tertiary font-label text-[11px] sm:text-sm font-semibold hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-neon cursor-pointer whitespace-nowrap"
               >
-                <span>{pathStats.compass.done > 0 ? t.compass.ctaDone : t.compass.ctaIdle}</span>
+                <span className="truncate">{pathStats.compass.done > 0 ? t.compass.ctaDone : t.compass.ctaIdle}</span>
                 <DirArrow
-                  className={`w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${arrowHoverClass}`}
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${arrowHoverClass}`}
                   aria-hidden="true"
                 />
               </button>
