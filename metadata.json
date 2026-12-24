@@ -1,0 +1,6 @@
+{
+  "name": "CodeVibe | کُدوایب",
+  "description": "کافه‌ی دنجِ کدنویسی — باشگاه کد خالص بدون هوش مصنوعی، زمین بازی و کیمیاگر زبان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

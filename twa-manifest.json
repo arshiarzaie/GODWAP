@@ -1,0 +1,31 @@
+{
+  "packageId": "com.godwap.app",
+  "host": "holop.ir",
+  "name": "GODWAP",
+  "launcherName": "GODWAP",
+  "display": "standalone",
+  "themeColor": "#0B0F19",
+  "themeColorDark": "#0B0F19",
+  "navigationColor": "#0B0F19",
+  "navigationColorDark": "#0B0F19",
+  "navigationDividerColor": "#0B0F19",
+  "navigationDividerColorDark": "#0B0F19",
+  "backgroundColor": "#0B0F19",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://holop.ir/pwa-512x512.png",
+  "maskableIconUrl": "https://holop.ir/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 250,
+  "signingKey": {
+    "path": "./android-twa.keystore",
+    "alias": "godwap"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {},
+  "orientation": "default",
+  "fingerprints": []
+}

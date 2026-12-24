@@ -1,0 +1,60 @@
+appId: com.godwap.app
+productName: GODWAP
+copyright: Copyright © 2026 holop.ir — GODWAP
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - public/pwa-512x512.png
+  - package.json
+extraMetadata:
+  name: godwap
+  main: electron/main.cjs
+  description: GODWAP — The Power of Independent Creation
+  author: holop.ir
+win:
+  icon: public/pwa-512x512.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: GODWAP-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: GODWAP
+  artifactName: GODWAP-Setup-${version}.exe
+portable:
+  artifactName: GODWAP-Portable-${version}.exe
+linux:
+  icon: public/pwa-512x512.png
+  category: Education;Development
+  synopsis: Interactive Multi-Language Coding Studio (Offline)
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: GODWAP-Linux-${version}-${arch}.${ext}
+mac:
+  icon: public/pwa-512x512.png
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: GODWAP-macOS-${version}-${arch}.${ext}
