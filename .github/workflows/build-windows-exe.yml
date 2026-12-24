@@ -37,23 +37,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install web dependencies
-        run: npm install
+        run: bun install
 
       - name: Build GODWAP web bundle
-        run: npm run build
+        run: bun run build
 
       - name: Install Electron packager (temporary)
-        run: npm install --no-save electron electron-builder
+        run: bun add --no-save electron electron-builder
 
       - name: Package ${{ matrix.platform }} installers
-        run: npx electron-builder ${{ matrix.args }} --config electron-builder.yml
+        run: bunx electron-builder ${{ matrix.args }} --config electron-builder.yml
 
       - name: Upload ${{ matrix.platform }} artifacts
         uses: actions/upload-artifact@v4
