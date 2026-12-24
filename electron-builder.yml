@@ -35,6 +35,7 @@ portable:
   artifactName: GODWAP-Portable-${version}.exe
 linux:
   icon: public/pwa-512x512.png
+  maintainer: "holop.ir <dev@holop.ir>"
   category: Education;Development
   synopsis: Interactive Multi-Language Coding Studio (Offline)
   target:
