@@ -1,86 +1,64 @@
 # GODWAP — The Power of Independent Creation
 
-> آزمایشگاه تعاملی کدنویسی دوزبانه (**فارسی / English**) و آفلاین برای **Python, JavaScript, TypeScript, Go, Rust**، زمین بازی موشک (۲۴ مرحله)، ۳۶ درس آکادمی، ۹ آزمون فصلی و ۳۶ چالش بدون هوش مصنوعی.  
-> **ساخته‌شده توسط [holop.ir](https://holop.ir)** · کدها صرفاً برای مشاهده و ارزیابی پورتفولیو منتشر شده‌اند (查看 LICENSE)
+> آزمایشگاه تعاملی کدنویسی **فارسی / English** و آفلاین برای **Python, JavaScript, TypeScript, Go, Rust**  
+> Ground Playground (۲۴ مرحله)، ۳۶ درس آکادمی، ۹ آزمون فصلی و ۳۶ چالش بدون هوش مصنوعی.  
+> ساخته‌شده توسط [holop.ir](https://holop.ir)
 
 ---
 
-## دانلود و نصب رایگان روی همه دستگاه‌ها
+## 📲 نصب آسان — بدون ترمینال
 
-پس از انتشار اولین نسخه (با زدن یک تگ مثل `v1.0.0`)، فایل‌های نصب به‌صورت خودکار در بخش **Releases** گیت‌هاب ساخته می‌شوند:
+### ✅ پیشنهاد ما (یک لینک برای همه دستگاه‌ها)
+**[همین حالا GODWAP را باز کن](https://arshiarzaie.github.io/GODWAP/)**
 
-| پلتفرم / Platform | فرمت نصب | روش نصب / لینک دانلود |
-| :--- | :--- | :--- |
-| **Windows (10/11)** | `.exe` (Setup & Portable) | [دانلود از GitHub Releases](https://github.com/arshiarzaie/GODWAP/releases/latest) یا اجرای `build-windows-exe.bat` |
-| **Linux (Ubuntu/Debian/Arch/Fedora)** | `.AppImage` / `.deb` | دستور ترمینال زیر یا [دانلود از Releases](https://github.com/arshiarzaie/GODWAP/releases/latest) |
-| **macOS (Apple Silicon & Intel)** | `.dmg` / `.zip` | [دانلود از GitHub Releases](https://github.com/arshiarzaie/GODWAP/releases/latest) |
-| **Android (APK / TWA)** | Android TWA | نصب مستقیم از مرورگر (PWA) یا ساخت APK از روی `twa-manifest.json` |
-| **iPhone / iPad (iOS)** | PWA (Safari) | باز کردن سایت در Safari ← Share ← **Add to Home Screen** |
-| **Web (هر مرورگری)** | PWA آفلاین | باز کردن لینک **GitHub Pages** ← زدن **Install App** |
+| دستگاه | کاری که باید بکنی |
+| :--- | :--- |
+| **🤖 اندروید** | لینک بالا را در Chrome باز کن ← منوی ⋮ ← **«Add to Home screen» / «نصب برنامه»** |
+| **🍎 آیفون / آیپد** | لینک بالا را در Safari باز کن ← دکمه Share ⬆️ ← **«Add to Home Screen»** |
+| **💻 ویندوز / مک / لینوکس** | لینک بالا را در مرورگر باز کن ← آیکون نصب ⊕ در نوار آدرس ← **«Install»** |
 
----
+بعد از نصب، GODWAP مثل یک اپلیکیشن معمولی روی گوشی یا دسکتاپ تو باز می‌شود و **آفلاین هم کار می‌کند**.
 
-## نصب سریع لینوکس با چند خط دستور در ترمینال
-
-### روش اول: دانلود و نصب خودکار آخرین نسخه (بدون نیاز به Node.js)
-
-```bash
-git clone https://github.com/arshiarzaie/GODWAP.git && cd godwap
-chmod +x install-linux.sh && ./install-linux.sh arshiarzaie/GODWAP
-```
-
-### روش دوم: کلون، بیلد و نصب مستقیم از سورس در لینوکس (نیازمند Node.js 20+)
-
-```bash
-git clone https://github.com/arshiarzaie/GODWAP.git && cd godwap
-chmod +x install-linux.sh && ./install-linux.sh
-```
-
-> پس از اتمام، برنامه به منوی سیستم (Desktop Menu) اضافه می‌شود و از ترمینال با `~/.local/bin/godwap` (یا دستور `godwap`) قابل اجراست.
-
-### اجرای سریع تحت وب بدون نصب دسکتاپ (روی لینوکس / مک / ویندوز):
-
-```bash
-git clone https://github.com/arshiarzaie/GODWAP.git && cd godwap && npm install && npm run build && npm run preview -- --host
-```
+> ❗ نیازی بهgit، Node.js یا هیچ دستور ترمینالی نیست.
 
 ---
 
-## ساخت فایل اجرایی ویندوز (`.exe`) روی سیستم شخصی
+## 🖼️ نگاهی به داخل برنامه
 
-1. [Node.js 22 LTS](https://nodejs.org) را نصب کنید.
-2. روی فایل **`build-windows-exe.bat`** در ریشه پروژه دابل‌کلیک کنید تا فایل‌های `GODWAP-Setup-1.0.0.exe` و `GODWAP-Portable-1.0.0.exe` داخل پوشه `release/` ساخته شوند.
+| نمای فارسی — دسکتاپ | نمای انگلیسی — دسکتاپ |
+| :---: | :---: |
+| ![GODWAP فارسی دسکتاپ](screenshots/01-desktop-fa.png) | ![GODWAP English desktop](screenshots/02-desktop-en.png) |
 
----
+| نمای موبایل | محیط کد و Bento Grid |
+| :---: | :---: |
+| ![GODWAP موبایل](screenshots/03-mobile-en.png) | ![GODWAP VS Code Bento](screenshots/04-bento-vscode.png) |
 
-## فعال‌سازی نسخه وب رایگان (PWA) و تبدیل به اپلیکیشن اندروید (TWA)
-
-### ۱. فعال‌سازی GitHub Pages (برای PWA رایگان موبایل و دسکتاپ)
-1. در مخزن گیت‌هاب خود به مسیر **Settings → Pages** بروید.
-2. در بخش **Build and deployment** گزینه **Source** را روی **GitHub Actions** بگذارید.
-3. ورک‌فلو `Deploy PWA to GitHub Pages` به‌صورت خودکار نسخه PWA آفلاین را منتشر می‌کند.
-
-### ۲. ساخت فایل اندروید TWA (`.apk` / `.aab`)
-این مخزن شامل `twa-manifest.json`، فایل `public/.well-known/assetlinks.json` و ورک‌فلو آماده `.github/workflows/build-android-twa.yml` است:
-- می‌توانید از تب **Actions → Build Android TWA APK → Run workflow** آدرس PWA خود را بدهید تا خروجی Android TWA تولید شود، یا روی سیستم خود اجرا کنید:
-
-```bash
-npm install -g @bubblewrap/cli
-bubblewrap build
-```
+![صفحه اصلی فارسی](screenshots/05-desktop-fa-home.png)
 
 ---
 
-## ساخت با عشق توسط [holop.ir](https://holop.ir)
+## 💻 فایل نصب دسکتاپ (اختیاری)
 
-این پروژه تحت مجوز **MIT** منتشر شده تا همه بتوانند به‌صورت رایگان از آن برای یادگیری و آموزش برنامه‌نویسی استفاده کنند.
+اگر نسخهٔ مستقل ویندوز (`.exe`)، لینوکس (`.AppImage` / `.deb`) یا مک (`.dmg`) را می‌خواهی، وقتی نسخه‌ها منتشر شوند ازصفحهٔ **[Releases](https://github.com/arshiarzaie/GODWAP/releases)** دانلود و نصب کن — بدون ترمینال.
 
 ---
 
-## English Overview
+## ✨ امکانات
 
-**GODWAP** is a free, open-source, offline-first bilingual coding academy and playground (**Persian RTL / English LTR**) supporting **Python, JavaScript, TypeScript, Go, and Rust** right in the browser or as an installable desktop/mobile app.
+- دوزبانه کامل (**فارسی / English**) با RTL و LTR
+- محیط کدنویسی شبیه VS Code با اجرای واقعی کد برای ۵ زبان
+- **No-AI Zone**: ۳۶ چالش دستی بدون هوش مصنوعی
+- **Playground**: ۲۴ مرحله با بلوک‌های منطقی
+- **Language Alchemist**: ۳۶ درس از مبتدی تا پیشرفته
+- ۹ آزمون فصلی، XP، سطح و پیشرفت ذخیره‌شده روی دستگاه
+- PWA آفلاین، نصب‌شدنی روی گوشی و دسکتاپ
 
-- **Built by [holop.ir](https://holop.ir)** under the **MIT License**.
-- **Desktop**: Windows (`.exe`), Linux (`.AppImage` / `.deb`), macOS (`.dmg` / `.zip`) via `electron-builder.yml` & `.github/workflows/build-windows-exe.yml`.
-- **Web & Mobile**: Installable **PWA** (`vite-plugin-pwa`) + **Android TWA** config (`twa-manifest.json` & `.github/workflows/build-android-twa.yml`).
+---
+
+## 📄 لایسنس و استفاده از کد
+
+این مخزن **فقط برای مشاهده و ارزیابی پورتفولیو** عمومی است. کپی، تغییر، انتشار یا استفاده تجاری از کد بدون اجازهٔ کتبی مجاز نیست. جزئیات در [LICENSE](LICENSE).
+
+---
+
+**Built with care by [holop.ir](https://holop.ir) · Arshia Amoorzaiee**
