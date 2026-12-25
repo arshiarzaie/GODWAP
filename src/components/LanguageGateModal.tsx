@@ -17,7 +17,7 @@ export function LanguageGateModal() {
         {/* Brand Identity */}
         <div className="flex flex-col items-center gap-2 sm:gap-3 text-center" dir="ltr">
           <img
-            src="/assets/aistudio/Neon_Cyber_G_Terminal_Icon_1d8f9c31.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/Neon_Cyber_G_Terminal_Icon_1d8f9c31.png`}
             alt="GODWAP"
             width={72}
             height={72}

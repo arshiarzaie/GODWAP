@@ -147,7 +147,7 @@ export function Navbar({
           className="flex items-center gap-2 sm:gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md shrink-0 cursor-pointer"
         >
           <img
-            src="/assets/aistudio/Neon_Cyber_G_Terminal_Icon_1d8f9c31.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/Neon_Cyber_G_Terminal_Icon_1d8f9c31.png`}
             alt={t.nav.logoAlt}
             width={44}
             height={44}
