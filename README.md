@@ -23,17 +23,17 @@
 
 ---
 
-## 📥 دانلود مستقیم فایل نصب — نسخه 1.1.0 (بدون ترمینال)
+## 📥 دانلود مستقیم فایل نصب — نسخه 1.1.1 (بدون ترمینال)
 
 | دستگاه | فایل | لینک دانلود |
 | :--- | :--- | :--- |
-| **🪟 ویندوز (نصب‌کننده)** | `GODWAP-Setup-1.1.0.exe` | [دانلود EXE](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.0/GODWAP-Setup-1.1.0.exe) |
-| **🪟 ویندوز (پرتابل، بدون نصب)** | `GODWAP-Portable-1.1.0.exe` | [دانلود Portable](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.0/GODWAP-Portable-1.1.0.exe) |
-| **🐧 لینوکس (Debian / Ubuntu)** | `GODWAP-Linux-1.1.0-amd64.deb` | [دانلود DEB](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.0/GODWAP-Linux-1.1.0-amd64.deb) |
-| **🐧 لینوکس (AppImage)** | `GODWAP-Linux-1.1.0-x86_64.AppImage` | [دانلود AppImage](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.0/GODWAP-Linux-1.1.0-x86_64.AppImage) |
-| **🍎 مک** | `.dmg` | [صفحه Releases](https://github.com/arshiarzaie/GODWAP/releases/tag/v1.1.0) |
+| **🪟 ویندوز (نصب‌کننده)** | `GODWAP-Setup-1.1.1.exe` | [دانلود EXE](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.1/GODWAP-Setup-1.1.1.exe) |
+| **🪟 ویندوز (پرتابل، بدون نصب)** | `GODWAP-Portable-1.1.1.exe` | [دانلود Portable](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.1/GODWAP-Portable-1.1.1.exe) |
+| **🐧 لینوکس (Debian / Ubuntu)** | `GODWAP-Linux-1.1.1-amd64.deb` | [دانلود DEB](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.1/GODWAP-Linux-1.1.1-amd64.deb) |
+| **🐧 لینوکس (AppImage)** | `GODWAP-Linux-1.1.1-x86_64.AppImage` | [دانلود AppImage](https://github.com/arshiarzaie/GODWAP/releases/download/v1.1.1/GODWAP-Linux-1.1.1-x86_64.AppImage) |
+| **🍎 مک** | `.dmg` | [صفحه Releases](https://github.com/arshiarzaie/GODWAP/releases/tag/v1.1.1) |
 
-همهٔ فایل‌ها را می‌توانی از **[صفحه Releases](https://github.com/arshiarzaie/GODWAP/releases/tag/v1.1.0)** هم ببینی.
+همهٔ فایل‌ها را می‌توانی از **[صفحه Releases](https://github.com/arshiarzaie/GODWAP/releases/tag/v1.1.1)** هم ببینی.
 
 ---
 
